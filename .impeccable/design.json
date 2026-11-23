@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T00:00:00Z",
+  "title": "Design System: ÚNICO Agencia",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "primary", "displayName": "Paper White", "canonical": "#F5F5F7" },
+      "ink": { "role": "neutral", "displayName": "Near-Black", "canonical": "#0A0A0B" },
+      "ink-2": { "role": "neutral", "displayName": "Raised Ink", "canonical": "#131315" },
+      "mute": { "role": "neutral", "displayName": "Mid Gray", "canonical": "#8C8C92" },
+      "mute-dark": { "role": "neutral", "displayName": "Deep Gray", "canonical": "#5E5E64" },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(245,245,247,.14)" },
+      "line-strong": { "role": "neutral", "displayName": "Hairline, Strong", "canonical": "rgba(245,245,247,.34)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Archivo)", "purpose": "Headlines, section titles, stat numerals, nav logo, button labels. Condensed, uppercase, 800 weight, 62% stretch." },
+      "editorial": { "displayName": "Editorial (Bodoni Moda)", "purpose": "Roman or italic accent voice-over, always adjacent to an Archivo heading. Never a standalone hero." },
+      "body": { "displayName": "Body (Inter)", "purpose": "Running copy, meta rows, labels, UI text. Never used as a display voice." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Default easing for hovers, color/border transitions, and the hero-foot/case reveal transforms." },
+      { "name": "marquee-scroll", "value": "36s linear infinite", "purpose": "Client-name marquee auto-scroll; disabled entirely under prefers-reduced-motion." },
+      { "name": "rail-rise", "value": "20s linear infinite", "purpose": "Vertical ticker-text rail beside each work-case stat; disabled entirely under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "cases", "value": "720px" },
+      { "name": "nav", "value": "820px" },
+      { "name": "wrap", "value": "900px" },
+      { "name": "services", "value": "960px" },
+      { "name": "method", "value": "1080px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Sticky-nav CTA pill; the only button shape in the system.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#hablemos\">Hablemos</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #F5F5F7; color: #0A0A0B; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-family: \"Archivo\", \"Arial Narrow\", sans-serif; font-stretch: 62%; font-variation-settings: \"wdth\" 62; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; font-size: 15px; line-height: 1; transition: transform .25s cubic-bezier(.16,1,.3,1); } .ds-btn-primary:hover { transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #F5F5F7; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header navigation link: mid-gray at rest, paper-white on hover, no underline.",
+      "html": "<a class=\"ds-nav-link\" href=\"#trabajos\">Trabajos</a>",
+      "css": ".ds-nav-link { text-decoration: none; color: #8C8C92; font-family: \"Inter\", -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; transition: color .2s cubic-bezier(.16,1,.3,1); } .ds-nav-link:hover { color: #F5F5F7; } .ds-nav-link:focus-visible { outline: 2px solid #F5F5F7; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Tag Chip",
+      "kind": "chip",
+      "refersTo": "tag-chip",
+      "description": "Static service-category label on a work case; no selected/filter state.",
+      "html": "<span class=\"ds-tag\">Redes</span>",
+      "css": ".ds-tag { font-size: 12px; border: 1px solid rgba(245,245,247,.14); border-radius: 999px; padding: 3px 10px; color: #8C8C92; white-space: nowrap; font-family: \"Inter\", -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }"
+    },
+    {
+      "name": "Services Tab (selected / unselected)",
+      "kind": "custom",
+      "refersTo": "tab-selected",
+      "description": "Vertical services tab list on the paper band. Selected = solid near-black fill; unselected = solid mid-gray fill. Replaces a discarded outline/stroke technique that failed accessibility and diacritic rendering.",
+      "html": "<div style=\"display:flex;flex-direction:column;gap:4px\"><button class=\"ds-tab\" aria-selected=\"true\">Ideamos</button><button class=\"ds-tab ds-tab--unselected\" aria-selected=\"false\">Grabamos</button></div>",
+      "css": ".ds-tab { all: unset; cursor: pointer; font-family: \"Archivo\", \"Arial Narrow\", sans-serif; font-stretch: 62%; font-variation-settings: \"wdth\" 62; font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; line-height: .92; font-size: clamp(46px,7vw,106px); color: #0A0A0B; transition: color .3s cubic-bezier(.16,1,.3,1); } .ds-tab--unselected { color: #5E5E64; } .ds-tab:hover, .ds-tab--unselected:hover { color: #0A0A0B; } .ds-tab:focus-visible { outline: 2px solid #0A0A0B; outline-offset: 4px; }"
+    },
+    {
+      "name": "Work Case Poster",
+      "kind": "custom",
+      "refersTo": "work-case",
+      "description": "Signature proof device, quoted from Billion Dollar Boy: a fixed vertical ticker-text rail beside a large tabular-figure stat. Sharp corners, hairline border, no shadow.",
+      "html": "<a class=\"ds-case\" href=\"#\"><div class=\"ds-case-poster\"><div class=\"ds-case-rail\"><span>Yipio · Yipio · Yipio ·</span></div><div class=\"ds-case-face\"><div class=\"ds-case-top\"><span>@yipio</span><span>Comedia</span></div><div class=\"ds-case-big\">675<small>mil</small></div></div></div></a>",
+      "css": ".ds-case { display: flex; flex-direction: column; text-decoration: none; color: #F5F5F7; } .ds-case-poster { position: relative; aspect-ratio: 4/5; background: #131315; border: 1px solid rgba(245,245,247,.14); overflow: hidden; display: flex; transition: border-color .3s cubic-bezier(.16,1,.3,1); } .ds-case:hover .ds-case-poster { border-color: rgba(245,245,247,.34); } .ds-case-rail { flex: 0 0 36px; background: #F5F5F7; color: #0A0A0B; overflow: hidden; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-family: \"Archivo\", \"Arial Narrow\", sans-serif; font-stretch: 62%; font-variation-settings: \"wdth\" 62; font-weight: 800; text-transform: uppercase; font-size: 21px; } .ds-case-face { flex: 1; min-width: 0; position: relative; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; } .ds-case-top { display: flex; justify-content: space-between; gap: 12px; color: #8C8C92; font-size: 13px; font-family: \"Inter\", sans-serif; } .ds-case-big { font-family: \"Archivo\", \"Arial Narrow\", sans-serif; font-stretch: 62%; font-variation-settings: \"wdth\" 62; font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; line-height: .88; font-size: clamp(78px,8.6vw,138px); font-variant-numeric: tabular-nums; } .ds-case-big small { font-size: .42em; font-family: \"Bodoni Moda\", Georgia, serif; font-weight: 400; text-transform: none; }"
+    },
+    {
+      "name": "Reel Frame",
+      "kind": "card",
+      "refersTo": "reel-frame",
+      "description": "9:16 media thumbnail, the one 16px-rounded surface in the system; bottom scrim gradient used strictly for caption legibility.",
+      "html": "<a class=\"ds-reel\" href=\"#\"><div class=\"ds-reel-frame\"><span class=\"ds-reel-overlay\">@yipio</span></div></a>",
+      "css": ".ds-reel { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #F5F5F7; } .ds-reel-frame { position: relative; aspect-ratio: 9/16; border-radius: 16px; overflow: hidden; background: #131315; border: 1px solid rgba(245,245,247,.14); transition: border-color .3s cubic-bezier(.16,1,.3,1); } .ds-reel:hover .ds-reel-frame { border-color: rgba(245,245,247,.34); } .ds-reel-overlay { position: absolute; inset: auto 0 0 0; padding: 12px 14px; background: linear-gradient(transparent, rgba(10,10,11,.88)); font-size: 12px; font-family: \"Inter\", sans-serif; }"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "copy-button",
+      "description": "Ghost pill used on contact rows to copy WhatsApp/email value to clipboard.",
+      "html": "<button class=\"ds-copy\" type=\"button\">Copiar</button>",
+      "css": ".ds-copy { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8C8C92; border: 1px solid rgba(245,245,247,.14); border-radius: 999px; padding: 5px 12px; font-family: \"Inter\", sans-serif; transition: color .2s cubic-bezier(.16,1,.3,1), border-color .2s cubic-bezier(.16,1,.3,1); } .ds-copy:hover { color: #F5F5F7; border-color: rgba(245,245,247,.34); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tailor's Shopfront",
+    "overview": "ÚNICO's own page proves \"a medida\" (made-to-measure) the way a tailor's shopfront does: not by claiming customization in a headline, but by putting three visibly different clients — a 675K-follower comedian, a touring stand-up act, an events brand with no follower count at all — through three visibly different cuts of the same system. The page is quoted structurally from Billion Dollar Boy (stacked condensed headline, client-name marquee, side-rail work cards, big tabular-figure stat), with BDB's cornflower-blue field and intro-loading animation deliberately removed, rendered instead in an Apple-adjacent, monochrome-restrained register. There is exactly one hue family on the page: near-black and paper-white. No accent color exists in the agency's own palette — color is reserved entirely for client media, which is the whole point: ÚNICO's restraint is what lets a client's own color read as content, not decoration.\n\nThe system is dark-first and single-theme by deliberate brand commitment (the agency's black identity), not a light/dark toggle. One panel — the services section — reverses the polarity to the paper-white ground; this is a named, intentional color-reversal panel, not a mode switch, and it is the only place ink text sits on a light field.",
+    "keyCharacteristics": [
+      "Monochrome-only: near-black ground, paper-white type, zero accent hue in the agency's own palette.",
+      "Condensed, uppercase, ultra-tight-leading Archivo for every display/headline/numeral moment.",
+      "Bodoni Moda (roman and italic) as the one editorial voice-over register, always paired with an Archivo headline nearby, never standing alone as a full italic hero.",
+      "Hairline borders only; no drop shadows anywhere in the system.",
+      "One signature typographic device (outline/stroke-only closing hero line) and one signature layout device (vertical ticker-rail + big stat beside a work case), both borrowed deliberately from the Billion Dollar Boy reference and static at rest."
+    ],
+    "rules": [
+      { "name": "The No Agency Color Rule", "body": "Nothing in ÚNICO's own chrome carries a hue. The only color anywhere on the page is color already inside a client's own photo or video; the agency's palette is strictly near-black, paper-white, and grayscale steps between them.", "section": "colors" },
+      { "name": "The Functional Gradient Exception", "body": "\"No gradients\" describes the agency's decorative palette, not every pixel on the page. A two-stop paper-white grain texture over dark posters/frames and a near-black legibility scrim under reel overlay text are both load-bearing and native to the build. It bans decorative, hue-carrying gradients only, not functional overlay/scrim gradients built from the system's own two tones.", "section": "colors" },
+      { "name": "The No Kicker Rule", "body": "No eyebrow or kicker label rides above any heading anywhere in the system. A heading is never preceded by a small all-caps word naming its own section.", "section": "typography" },
+      { "name": "The One Editorial Voice Rule", "body": "Bodoni Moda is the system's only serif and its only italic register. It never appears as a full standalone hero statement; it always sits adjacent to, or nested inside, an Archivo-driven heading.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Nothing in this system casts a shadow. Separation between ground and raised surface is tonal (one step up the near-black ramp) plus a hairline border, never a drop shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the agency's own palette to near-black, paper-white, and grayscale steps between them; let color enter only through client photo/video content.",
+      "Do use hairline borders (1px, 14% white at rest, 34% on hover) as the only stroke weight and the only depth cue besides tonal layering.",
+      "Do pair any Bodoni Moda line with an adjacent Archivo heading; it is an accent voice, not a standalone display face.",
+      "Do keep the hero's outline/stroke-only closing line static; it is a signature device, not an animation opportunity.",
+      "Do use solid fill (not stroke/outline) for any two-state text selection convention — near-black for selected, mid/deep gray for unselected."
+    ],
+    "donts": [
+      "Don't add a drop shadow anywhere; depth is tonal (near-black → raised-ink) plus hairline border only.",
+      "Don't add an eyebrow or kicker label above a heading; the heading itself carries the weight.",
+      "Don't read the \"no gradients\" convention as a ban on functional overlay gradients (grain texture, legibility scrims) built from the system's own two tones — it bans decorative, hue-carrying gradients only.",
+      "Don't use a glyph icon font or an outline/stroke technique for text-selection state; both were tried and rejected (the latter for failing accessibility and diacritic rendering) in favor of solid fills and inline SVG icons.",
+      "Don't apply the 16px rounded corner to work-case posters, or the sharp corner to reel frames; the two corner languages are assigned by content type and are not interchangeable."
+    ]
+  }
+}

@@ -8,19 +8,31 @@
 <meta name="description" content="ÚNICO. Tu marca es única y nosotros lo sabemos. Estrategia, producción y diseño para redes sociales, a la medida de cada marca.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: black editorial scroll. Stacked condensed headlines, reels in 9:16 frames, one paper-white band for the services menu. */
+/*
+  Direction (see .impeccable/surfaces/index-html.md for the full contract):
+  the agency's own site proves "a medida" by showing three visibly different
+  clients getting three visibly different service cuts — never three
+  identical stock cards. World quoted from Billion Dollar Boy's own grammar
+  (stacked condensed headline, name marquee, side-rail work cards, big-number
+  stat), its cornflower field and loading splash removed, rendered in
+  Apple-adjacent monochrome restraint: the only color on the page is color
+  already inside a client's own footage.
+*/
 :root{
-  --ink:#0A0A0B;        /* page */
-  --ink-2:#141416;      /* raised surfaces */
+  --ink:#0A0A0B;        /* page ground */
+  --ink-2:#131315;      /* raised surfaces: cards, rail */
+  --ink-3:#1B1B1E;       /* hover state on raised surfaces */
   --line:rgba(245,245,247,.14);
-  --paper:#F5F5F7;      /* text on dark, light band bg */
-  --mute:#8C8C92;       /* secondary text */
-  --mute-dark:#5E5E64;  /* secondary text on paper */
-  --display:"Archivo","Arial Narrow",Impact,sans-serif;
-  --serif:"Instrument Serif","Times New Roman",Georgia,serif;
+  --line-strong:rgba(245,245,247,.34);
+  --paper:#F5F5F7;      /* primary type on dark, ground of the paper band */
+  --mute:#8C8C92;       /* secondary type on dark */
+  --mute-dark:#5E5E64;  /* secondary type on paper */
+  --display:"Archivo","Arial Narrow",sans-serif;
+  --serif:"Bodoni Moda","Times New Roman",Georgia,serif;
   --sans:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
   --max:1440px;
   color-scheme:dark;
 }
@@ -29,147 +41,159 @@ html{scroll-behavior:smooth}
 body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+
+/* Browser surfaces carry the world too: selection, focus, scrollbar, caret. */
+::selection{background:var(--paper);color:var(--ink)}
+:focus-visible{outline:2px solid var(--paper);outline-offset:3px;border-radius:2px}
+html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px;border:2px solid var(--ink)}
+input,textarea{caret-color:var(--paper)}
 
 .wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 @media (min-width:900px){.wrap{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}}
 
-.cond{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.86}
-.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
-.label{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:15px}
+.cond{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.88}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+.icon{width:1em;height:1em;display:inline-block;vertical-align:-0.14em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* Header */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--ink) 80%,transparent);backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
-.logo{font-size:30px;text-decoration:none;line-height:1}
-.logo sup{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:0;vertical-align:top;margin-left:2px}
+.logo{font-size:28px;text-decoration:none;line-height:1}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}
+.nav ul a{text-decoration:none;color:var(--mute);transition:color .2s var(--ease);font-size:15px}
 .nav ul a:hover{color:var(--paper)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);text-decoration:none;padding:10px 16px;border-radius:999px;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:16px;line-height:1;transition:transform .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);text-decoration:none;padding:10px 18px;border-radius:999px;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:1;transition:transform .25s var(--ease),background .25s}
 .btn:hover{transform:translateY(-1px)}
 @media (max-width:820px){.nav ul{display:none}}
 
-/* Hero */
-.hero{padding-block:clamp(48px,9vw,120px) clamp(40px,6vw,72px)}
-.hero h1{font-size:clamp(60px,12vw,184px);margin:0}
-.hero h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
-.hero h1 sup{font-family:var(--sans);font-size:.12em;font-weight:500;vertical-align:top;letter-spacing:0;position:relative;top:.35em}
-.hero-foot{display:grid;grid-template-columns:1fr;gap:28px;margin-top:clamp(28px,4vw,56px);align-items:end}
-.hero-foot p{margin:0;max-width:32ch;font-size:clamp(26px,2.8vw,40px);line-height:1.08}
+/* Hero — the thesis, not a header: the claim is pointed at the visitor, not the agency. */
+.hero{padding-block:clamp(56px,10vw,128px) clamp(44px,6vw,76px)}
+.hero h1{font-size:clamp(52px,10.4vw,164px);margin:0;letter-spacing:-.025em}
+.hero h1 .fill{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+.hero-foot{display:grid;grid-template-columns:1fr;gap:28px;margin-top:clamp(32px,4.5vw,60px);align-items:end;padding-top:28px;border-top:1px solid var(--line)}
+.hero-foot p{margin:0;max-width:34ch;font-size:clamp(24px,2.6vw,36px);line-height:1.12}
 .hero-foot .meta{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:14px}
 .hero-foot .meta span{display:flex;align-items:center;gap:8px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--paper);display:inline-block}
-@media (min-width:900px){.hero-foot{grid-template-columns:1.2fr 1fr}.hero-foot .meta{justify-content:flex-end}}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--paper);display:inline-block;flex:none}
+@media (min-width:900px){.hero-foot{grid-template-columns:1.3fr 1fr}.hero-foot .meta{justify-content:flex-end}}
 
-/* Logo marquee */
+/* Client marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding-block:22px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:72px;width:max-content;animation:slide 32s linear infinite}
-.track span{font-size:clamp(28px,3.4vw,44px);white-space:nowrap;color:var(--paper);opacity:.9}
-.track .s{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.01em;font-weight:400;opacity:.55}
+.track{display:flex;gap:64px;width:max-content;animation:slide 36s linear infinite}
+.track span{font-size:clamp(26px,3.2vw,42px);white-space:nowrap;color:var(--paper);opacity:.92}
+.track .s{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.01em;font-weight:400;opacity:.5}
 @keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
 
 /* Intro statement */
-.intro{padding-block:clamp(72px,10vw,140px)}
-.intro .grid{display:grid;gap:40px}
-.intro h2{margin:0;font-size:clamp(36px,5vw,72px);line-height:1.02;max-width:18ch;text-wrap:balance}
-.intro h2 em{color:var(--mute)}
-.intro p{margin:0;color:var(--mute);max-width:52ch;font-size:17px}
+.intro{padding-block:clamp(76px,10vw,136px)}
+.intro .grid{display:grid;gap:36px}
+.intro h2{margin:0;font-size:clamp(32px,4.4vw,60px);line-height:1.08;max-width:19ch}
+.intro h2 em{color:var(--mute);font-style:italic}
+.intro p{margin:0;color:var(--mute);max-width:56ch;font-size:17px;line-height:1.65}
 .intro p strong{color:var(--paper);font-weight:500}
-@media (min-width:900px){.intro .grid{grid-template-columns:1.4fr 1fr;align-items:end}}
+@media (min-width:900px){.intro .grid{grid-template-columns:1.3fr 1fr;align-items:end}}
 
-/* Shared: video slot that falls back to a designed face until the file loads */
-.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;background:var(--ink)}
-.ready .media{opacity:1}
-.ready .fallback{visibility:hidden}
-
-/* Work */
-.work{padding-block:0 clamp(72px,10vw,140px)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.sec-head h2{margin:0;font-size:clamp(48px,7vw,104px)}
-.sec-head p{margin:0;color:var(--mute);max-width:38ch}
+/* Work — three clients, three different cuts of service. The proof of "a medida". */
+.work{padding-block:0 clamp(76px,10vw,136px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head h2{margin:0;font-size:clamp(44px,6.4vw,92px)}
+.sec-head p{margin:0;color:var(--mute);max-width:38ch;font-size:16px}
 .cases{display:grid;grid-template-columns:1fr;gap:16px}
 @media (min-width:720px){.cases{grid-template-columns:repeat(3,1fr)}}
-.case{display:flex;flex-direction:column;text-decoration:none;min-width:0}
-.poster{position:relative;aspect-ratio:4/5;max-width:100%;background:var(--ink-2);border:1px solid var(--line);overflow:hidden;display:flex}
-.rail{flex:0 0 38px;background:var(--paper);color:var(--ink);overflow:hidden;position:relative;z-index:2}
-.rail .v{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font-size:22px;letter-spacing:.02em;animation:rise 18s linear infinite}
+.case{display:flex;flex-direction:column;text-decoration:none;min-width:0;group:case}
+.poster{position:relative;aspect-ratio:4/5;max-width:100%;background:var(--ink-2);border:1px solid var(--line);overflow:hidden;display:flex;transition:border-color .3s var(--ease)}
+.case:hover .poster{border-color:var(--line-strong)}
+.rail{flex:0 0 36px;background:var(--paper);color:var(--ink);overflow:hidden;position:relative;z-index:2}
+.rail .v{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font-size:21px;letter-spacing:.01em;text-transform:none;animation:rise 20s linear infinite}
 @keyframes rise{from{transform:translateX(-50%) rotate(180deg) translateY(0)}to{transform:translateX(-50%) rotate(180deg) translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.rail .v{animation:none}}
 .face{flex:1;min-width:0;position:relative;overflow:hidden}
-.face .fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.face .media{transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.face .fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;transition:transform .7s var(--ease)}
+.face .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .7s var(--ease)}
+.ready .media{opacity:1}
+.ready .fallback{visibility:hidden}
 .face .top{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:13px}
-.face .big{font-size:clamp(84px,9vw,148px)}
-.face .big small{font-size:.42em;letter-spacing:-.02em}
-.face .what{font-size:clamp(22px,2vw,28px);line-height:1.1;margin-top:8px}
+.face .big{font-size:clamp(78px,8.6vw,138px);font-variant-numeric:tabular-nums}
+.face .big small{font-size:.42em;letter-spacing:-.01em;text-transform:none;font-family:var(--serif);font-weight:400}
+.face .what{font-size:clamp(20px,1.9vw,26px);line-height:1.15;margin-top:8px;font-family:var(--serif);font-style:italic}
 .grain{position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(120% 80% at 100% 0%,rgba(245,245,247,.10),transparent 55%),
-  radial-gradient(90% 60% at 0% 100%,rgba(245,245,247,.05),transparent 60%)}
-.face .badge{position:absolute;left:14px;bottom:14px;z-index:2;display:none;gap:8px;align-items:center;background:rgba(10,10,11,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px}
+  radial-gradient(120% 80% at 100% 0%,rgba(245,245,247,.09),transparent 55%),
+  radial-gradient(90% 60% at 0% 100%,rgba(245,245,247,.04),transparent 60%)}
+.face .badge{position:absolute;left:14px;bottom:14px;z-index:2;display:none;gap:8px;align-items:center;background:rgba(10,10,11,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px}
 .ready .badge{display:inline-flex}
-.case:hover .fallback,.case:hover .media{transform:scale(1.025)}
+.case:hover .fallback,.case:hover .media{transform:scale(1.03)}
 .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.cap .serif{font-size:24px;line-height:1.1}
+.cap .serif{font-size:23px;line-height:1.1}
 .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mute);white-space:nowrap}
-.case .go{font-size:13px;color:var(--mute);padding-top:10px;display:flex;justify-content:space-between;gap:12px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute);white-space:nowrap}
+.case .go{font-size:13px;color:var(--mute);padding-top:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;transition:color .2s var(--ease)}
+.case .go .icon{transition:transform .25s var(--ease)}
 .case:hover .go{color:var(--paper)}
+.case:hover .go .icon{transform:translate(2px,-2px)}
 .src{margin-top:18px;font-size:12px;color:var(--mute)}
 
 /* Reels */
-.reels{padding-block:0 clamp(72px,10vw,140px)}
-.reels .sec-head h2 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:400;letter-spacing:-.02em}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.reels{padding-block:0 clamp(76px,10vw,136px)}
+.reels .sec-head h2 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:400;letter-spacing:-.015em}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 @media (max-width:719px){.strip{grid-auto-columns:62%}}
 .reel{scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-width:0}
-.frame{position:relative;aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;background:var(--ink-2);border:1px solid var(--line)}
+.frame{position:relative;aspect-ratio:9/16;max-width:100%;border-radius:16px;overflow:hidden;background:var(--ink-2);border:1px solid var(--line);transition:border-color .3s var(--ease)}
+.reel:hover .frame{border-color:var(--line-strong)}
 .frame .fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.frame .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.ready .media{opacity:1}
+.ready .fallback{visibility:hidden}
 .frame .who{font-size:13px;color:var(--mute)}
-.frame .play{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;align-self:center}
-.frame .play::before{content:"";border-left:13px solid var(--paper);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
-.frame .views{font-size:clamp(40px,4vw,56px)}
-.frame .views small{display:block;font-family:var(--serif);font-size:18px;text-transform:none;letter-spacing:-.01em;font-weight:400;color:var(--mute);margin-top:6px}
-.frame .overlay{position:absolute;inset:auto 0 0 0;z-index:2;padding:12px 14px;background:linear-gradient(transparent,rgba(10,10,11,.85));display:none;justify-content:space-between;font-size:12px}
+.frame .play{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;align-self:center;color:var(--paper)}
+.frame .play .icon{width:16px;height:16px;margin-left:2px;stroke:none;fill:currentColor}
+.frame .views{font-size:clamp(38px,3.8vw,52px);font-variant-numeric:tabular-nums}
+.frame .views small{display:block;font-family:var(--serif);font-size:17px;text-transform:none;letter-spacing:-.01em;font-weight:400;font-style:italic;color:var(--mute);margin-top:6px}
+.frame .overlay{position:absolute;inset:auto 0 0 0;z-index:2;padding:12px 14px;background:linear-gradient(transparent,rgba(10,10,11,.88));display:none;justify-content:space-between;align-items:center;font-size:12px}
 .ready .overlay{display:flex}
-.reel .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.reel .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute);transition:color .2s var(--ease)}
+.reel .meta .icon{transition:transform .25s var(--ease)}
 .reel:hover .meta{color:var(--paper)}
-.reel:hover .frame{border-color:rgba(245,245,247,.4)}
+.reel:hover .meta .icon{transform:translate(2px,-2px)}
 
 /* Statement */
-.statement{padding-block:clamp(80px,11vw,160px);text-align:center;border-top:1px solid var(--line)}
-.statement h2{margin:0 auto;font-size:clamp(52px,9.6vw,150px);max-width:12ch;text-wrap:balance}
+.statement{padding-block:clamp(84px,11vw,160px);text-align:center;border-top:1px solid var(--line)}
+.statement h2{margin:0 auto;font-size:clamp(50px,9vw,138px);max-width:13ch}
 .statement h2 mark{background:var(--paper);color:var(--ink);padding:0 .08em;display:inline-block;line-height:.92}
-.statement .serif{font-size:clamp(28px,3.4vw,48px);margin:26px 0 0;color:var(--paper)}
-.statement p.body{max-width:58ch;margin:22px auto 0;color:var(--mute)}
+.statement .serif{font-size:clamp(26px,3.2vw,44px);margin:26px 0 0;color:var(--paper);font-style:italic}
+.statement p.body{max-width:58ch;margin:22px auto 0;color:var(--mute);line-height:1.65}
 
-/* Services (paper band) */
+/* Services — the heading itself carries the weight; no eyebrow riding above it. */
 .caps{background:var(--paper);color:var(--ink)}
-.caps .wrap{padding-block:clamp(72px,9vw,128px)}
-.caps .label{color:var(--mute-dark)}
-.caps .grid{display:grid;gap:40px;margin-top:20px}
+.caps .wrap{padding-block:clamp(76px,9vw,132px)}
+.caps h2{margin:0 0 20px;font-size:clamp(34px,4.2vw,56px);max-width:16ch;line-height:1.12}
+.caps .grid{display:grid;gap:40px}
 @media (min-width:960px){.caps .grid{grid-template-columns:1.25fr 1fr;align-items:center}}
 .words{display:flex;flex-direction:column;align-items:flex-start;list-style:none;margin:0;padding:0}
-.words button{all:unset;cursor:pointer;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.9;font-size:clamp(50px,7.6vw,116px);color:transparent;-webkit-text-stroke:1.2px rgba(10,10,11,.28);transition:color .35s,-webkit-text-stroke-color .35s}
-.words button:hover{-webkit-text-stroke-color:var(--ink)}
-.words button[aria-selected="true"]{color:var(--ink);-webkit-text-stroke-color:var(--ink)}
+.words button{all:unset;cursor:pointer;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;font-size:clamp(46px,7vw,106px);color:var(--mute-dark);transition:color .3s var(--ease)}
+.words button:hover{color:var(--ink)}
+.words button[aria-selected="true"]{color:var(--ink)}
 .words button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.panel{max-width:44ch}
-.panel .k{font-family:var(--serif);font-style:italic;font-size:clamp(30px,3vw,42px);line-height:1.05;margin:0 0 16px}
-.panel p{margin:0;color:var(--mute-dark);font-size:17px}
+.panel{max-width:46ch}
+.panel .k{font-family:var(--serif);font-style:italic;font-size:clamp(28px,2.8vw,38px);line-height:1.1;margin:0 0 14px}
+.panel p{margin:0;color:var(--mute-dark);font-size:16px;line-height:1.6}
 .panel ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .panel li{display:flex;gap:10px;align-items:baseline;border-top:1px solid rgba(10,10,11,.12);padding-top:8px;font-size:15px}
 .panel li::before{content:"";width:6px;height:6px;background:var(--ink);border-radius:50%;flex:0 0 6px;transform:translateY(-2px)}
-.caps .note{margin-top:40px;display:grid;gap:16px;border-top:1px solid rgba(10,10,11,.14);padding-top:24px}
+.caps .note{margin-top:44px;display:grid;gap:16px;border-top:1px solid rgba(10,10,11,.14);padding-top:26px}
 @media (min-width:900px){.caps .note{grid-template-columns:1fr 1fr;align-items:baseline}}
-.caps .note .serif{font-size:clamp(26px,2.6vw,36px);line-height:1.08;margin:0}
-.caps .note p{margin:0;color:var(--mute-dark);font-size:16px;max-width:52ch}
+.caps .note .serif{font-size:clamp(24px,2.4vw,32px);line-height:1.1;margin:0;font-style:italic}
+.caps .note p{margin:0;color:var(--mute-dark);font-size:15px;line-height:1.6;max-width:52ch}
 
 /* Method */
-.method{padding-block:clamp(80px,10vw,140px)}
-.method .head{display:grid;gap:24px;margin-bottom:48px}
-.method h2{margin:0;font-size:clamp(46px,6vw,88px)}
-.method h2 sup{font-family:var(--sans);font-size:.2em;font-weight:500;vertical-align:top;letter-spacing:0}
-.method .head .serif{font-size:clamp(26px,2.6vw,36px);margin:0;color:var(--mute)}
+.method{padding-block:clamp(84px,10vw,144px)}
+.method .head{display:grid;gap:24px;margin-bottom:52px}
+.method h2{margin:0;font-size:clamp(44px,6vw,86px)}
+.method .head .serif{font-size:clamp(24px,2.4vw,34px);margin:0;color:var(--mute);font-style:italic}
 @media (min-width:900px){.method .head{grid-template-columns:1fr 1fr;align-items:end}}
 .weeks{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
 @media (min-width:640px){.weeks{grid-template-columns:repeat(2,1fr)}}
@@ -177,25 +201,24 @@ a{color:inherit}
 .week{padding:24px 22px 28px 0;border-bottom:1px solid var(--line);min-width:0}
 @media (min-width:640px){.week{padding-left:22px;border-left:1px solid var(--line)}.week:nth-child(odd){border-left:0;padding-left:0}}
 @media (min-width:1080px){.week:nth-child(odd){border-left:1px solid var(--line);padding-left:22px}.week:first-child{border-left:0;padding-left:0}}
-.week .n{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
-.week h3{margin:14px 0 10px;font-size:clamp(34px,3.2vw,48px)}
-.week p{margin:0;color:var(--mute);font-size:15px;max-width:34ch}
-.method .loop{margin-top:28px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:10px}
+.week .n{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.week h3{margin:14px 0 10px;font-size:clamp(32px,3vw,46px)}
+.week p{margin:0;color:var(--mute);font-size:15px;line-height:1.55;max-width:34ch}
+.method .loop{margin-top:30px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:10px}
 
 /* Contact */
-.talk{border-top:1px solid var(--line);padding-block:clamp(80px,11vw,160px)}
+.talk{border-top:1px solid var(--line);padding-block:clamp(84px,11vw,160px)}
 .talk .grid{display:grid;gap:40px}
 @media (min-width:960px){.talk .grid{grid-template-columns:1.3fr 1fr;align-items:end}}
-.talk h2{margin:0;font-size:clamp(96px,16vw,248px);line-height:.85;letter-spacing:-.04em}
+.talk h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(88px,15vw,232px);line-height:.86;letter-spacing:-.02em}
 .talk h2 em{font-style:italic}
-.talk .side p{margin:0 0 22px;color:var(--mute);max-width:40ch;font-size:17px}
+.talk .side p{margin:0 0 24px;color:var(--mute);max-width:40ch;font-size:17px;line-height:1.6}
 .contact-rows{display:grid;border-top:1px solid var(--line)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .row .k{color:var(--mute);font-size:13px}
-.row .v{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:700;font-size:26px;letter-spacing:0;user-select:all;text-transform:uppercase}
-.copy{all:unset;cursor:pointer;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.copy:hover{color:var(--paper)}
-.copy:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+.row .v{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:700;font-size:25px;letter-spacing:0;user-select:all;text-transform:uppercase}
+.copy{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.copy:hover{color:var(--paper);border-color:var(--line-strong)}
 
 /* Footer */
 footer{border-top:1px solid var(--line)}
@@ -204,18 +227,18 @@ footer .wrap{padding-block:56px 32px}
 @media (min-width:900px){.f-grid{grid-template-columns:1.6fr repeat(4,1fr)}}
 .f-logo{grid-column:1/-1}
 @media (min-width:900px){.f-logo{grid-column:auto}}
-.f-logo .cond{font-size:clamp(72px,8vw,120px);display:block}
-.f-logo p{color:var(--mute);margin:14px 0 0;max-width:30ch;font-size:14px}
-.f-col h4{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em}
+.f-logo .cond{font-size:clamp(64px,7vw,108px);display:block}
+.f-logo p{color:var(--mute);margin:14px 0 0;max-width:30ch;font-size:14px;line-height:1.55}
+.f-col h4{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;letter-spacing:-.01em}
 .f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
-.f-col a{text-decoration:none;color:var(--mute)}
+.f-col a{text-decoration:none;color:var(--mute);transition:color .2s var(--ease)}
 .f-col a:hover{color:var(--paper)}
 .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .track,.rail .v{animation:none}
-  .fallback,.media,.words button,.btn{transition:none}
+  .face .fallback,.face .media,.frame .media,.words button,.btn,.case .go .icon,.reel .meta .icon{transition:none}
 }
 </style>
 </head>
@@ -223,7 +246,7 @@ footer .wrap{padding-block:56px 32px}
 
 <header class="nav">
   <div class="wrap">
-    <a href="#top" class="logo cond">Único<sup>®</sup></a>
+    <a href="#top" class="logo cond">Único<sup style="font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:0;vertical-align:top">®</sup></a>
     <ul>
       <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#reels">Reels</a></li>
@@ -237,12 +260,12 @@ footer .wrap{padding-block:56px 32px}
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <h1 class="cond">Tu marca<br>es única<br>y nosotros<br><span class="o">lo sabemos</span></h1>
+      <h1 class="cond">Tu marca<br>es única<br>y nosotros<br><span class="fill">lo sabemos</span></h1>
       <div class="hero-foot">
         <p class="serif">Nos ocupamos de tus redes para que puedas concentrarte en tus clientes.</p>
         <div class="meta">
           <span><i class="dot"></i>Montevideo, Uruguay</span>
-          <span>Instagram · TikTok · Diseño · Web</span>
+          <span>Instagram · TikTok · Diseño</span>
         </div>
       </div>
     </div>
@@ -259,8 +282,8 @@ footer .wrap{padding-block:56px 32px}
 
   <section class="intro">
     <div class="wrap grid">
-      <h2 class="serif">Las redes son donde la gente decide a quién comprarle. <em>Nos ocupamos de que te elijan a vos.</em></h2>
-      <p>No trabajamos con paquetes cerrados. Primero entendemos tu negocio y sus objetivos. <strong>Después armamos un plan con los servicios justos</strong>, desde una identidad gráfica hasta la gestión integral de tus redes.</p>
+      <h2 class="serif">Cada cliente nuestro recibe algo distinto. <em>Ese es el punto.</em></h2>
+      <p>No vendemos un paquete único. Primero entendemos qué le falta a tu negocio. <strong>Después armamos el servicio justo</strong>: puede ser solo la edición, un paquete gráfico para arrancar, o tus redes de punta a punta.</p>
     </div>
   </section>
 
@@ -268,7 +291,7 @@ footer .wrap{padding-block:56px 32px}
     <div class="wrap">
       <div class="sec-head">
         <h2 class="cond">Trabajos</h2>
-        <p>Creadores, artistas y marcas que ya confían en nosotros, cada uno con lo que necesita.</p>
+        <p>Tres clientes, tres necesidades distintas. Así se ve "a medida" en la práctica.</p>
       </div>
       <div class="cases">
         <a class="case" href="https://www.instagram.com/yipio/" target="_blank" rel="noopener">
@@ -279,8 +302,8 @@ footer .wrap{padding-block:56px 32px}
                 <div class="grain"></div>
                 <div class="top"><span>@yipio</span><span>Comedia</span></div>
                 <div>
-                  <div class="big cond">675<small>K</small></div>
-                  <div class="what serif">seguidores en Instagram</div>
+                  <div class="big cond">675<small>mil</small></div>
+                  <div class="what">seguidores en Instagram</div>
                 </div>
               </div>
               <video class="media" muted loop playsinline preload="metadata" src="media/yipio-1.mp4" aria-label="Reel de Yipio"></video>
@@ -288,7 +311,7 @@ footer .wrap{padding-block:56px 32px}
             </div>
           </div>
           <div class="cap"><span class="serif">Yipio</span><span class="tags"><span class="tag">Redes</span><span class="tag">Web</span></span></div>
-          <span class="go"><span>Comediante y creadora</span><span>Ver perfil ↗</span></span>
+          <span class="go"><span>Comediante y creadora</span><span style="display:flex;align-items:center;gap:4px">Ver perfil <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
 
         <a class="case" href="https://www.instagram.com/matuvenao/" target="_blank" rel="noopener">
@@ -299,8 +322,8 @@ footer .wrap{padding-block:56px 32px}
                 <div class="grain"></div>
                 <div class="top"><span>@matuvenao</span><span>Stand-up</span></div>
                 <div>
-                  <div class="big cond">168<small>K</small></div>
-                  <div class="what serif">seguidores y gira Ranga 2026</div>
+                  <div class="big cond">168<small>mil</small></div>
+                  <div class="what">seguidores y gira Ranga 2026</div>
                 </div>
               </div>
               <video class="media" muted loop playsinline preload="metadata" src="media/matu-1.mp4" aria-label="Reel de Matu Venao"></video>
@@ -308,7 +331,7 @@ footer .wrap{padding-block:56px 32px}
             </div>
           </div>
           <div class="cap"><span class="serif">Matu Venao</span><span class="tags"><span class="tag">Redes</span><span class="tag">Web</span></span></div>
-          <span class="go"><span>Comediante de stand-up</span><span>Ver perfil ↗</span></span>
+          <span class="go"><span>Comediante de stand-up</span><span style="display:flex;align-items:center;gap:4px">Ver perfil <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
 
         <a class="case" href="https://delipop.com.uy/" target="_blank" rel="noopener">
@@ -320,13 +343,13 @@ footer .wrap{padding-block:56px 32px}
                 <div class="top"><span>delipop.com.uy</span><span>Eventos</span></div>
                 <div>
                   <div class="big cond">Web</div>
-                  <div class="what serif">pop para marcas y eventos corporativos</div>
+                  <div class="what">pop para marcas y eventos corporativos</div>
                 </div>
               </div>
             </div>
           </div>
           <div class="cap"><span class="serif">Delipop</span><span class="tags"><span class="tag">Web</span></span></div>
-          <span class="go"><span>Marketing experiencial</span><span>Ver sitio ↗</span></span>
+          <span class="go"><span>Marketing experiencial</span><span style="display:flex;align-items:center;gap:4px">Ver sitio <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
       </div>
       <p class="src">Seguidores según los perfiles públicos de Instagram, noviembre 2026.</p>
@@ -342,51 +365,51 @@ footer .wrap{padding-block:56px 32px}
       <div class="strip" role="list">
         <a class="reel" role="listitem" href="https://www.instagram.com/yipio/reel/De7_aDFsdtw/" target="_blank" rel="noopener">
           <div class="frame slot">
-            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"></span><span class="views cond">348K<small>reproducciones</small></span></div>
+            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">348<small>mil reproducciones</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/yipio-1.mp4" aria-label="Reel de Yipio"></video>
-            <span class="overlay"><span>@yipio</span><span>348K ▶</span></span>
+            <span class="overlay"><span>@yipio</span><span style="display:flex;align-items:center;gap:4px">348K <svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span></span>
           </div>
-          <span class="meta"><span>Yipio</span><span>Ver ↗</span></span>
+          <span class="meta"><span>Yipio</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/matuvenao/reel/DfgAIE7ksrn/" target="_blank" rel="noopener">
           <div class="frame slot">
-            <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"></span><span class="views cond">Ranga<small>gira 2026</small></span></div>
+            <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">Ranga<small>gira 2026</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/matu-1.mp4" aria-label="Reel de Matu Venao"></video>
-            <span class="overlay"><span>@matuvenao</span><span>▶</span></span>
+            <span class="overlay"><span>@matuvenao</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span>
           </div>
-          <span class="meta"><span>Matu Venao</span><span>Ver ↗</span></span>
+          <span class="meta"><span>Matu Venao</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/yipio/reel/De0NteVRfuw/" target="_blank" rel="noopener">
           <div class="frame slot">
-            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"></span><span class="views cond">334K<small>reproducciones</small></span></div>
+            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">334<small>mil reproducciones</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/yipio-2.mp4" aria-label="Reel de Yipio"></video>
-            <span class="overlay"><span>@yipio</span><span>334K ▶</span></span>
+            <span class="overlay"><span>@yipio</span><span style="display:flex;align-items:center;gap:4px">334K <svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span></span>
           </div>
-          <span class="meta"><span>Yipio</span><span>Ver ↗</span></span>
+          <span class="meta"><span>Yipio</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/matuvenao/reel/DfavuEAjQFR/" target="_blank" rel="noopener">
           <div class="frame slot">
-            <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"></span><span class="views cond">Stand<small>up comedy</small></span></div>
+            <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">Stand<small>up comedy</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/matu-2.mp4" aria-label="Reel de Matu Venao"></video>
-            <span class="overlay"><span>@matuvenao</span><span>▶</span></span>
+            <span class="overlay"><span>@matuvenao</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span>
           </div>
-          <span class="meta"><span>Matu Venao</span><span>Ver ↗</span></span>
+          <span class="meta"><span>Matu Venao</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/yipio/reel/DfN6I65R-sp/" target="_blank" rel="noopener">
           <div class="frame slot">
-            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"></span><span class="views cond">245K<small>reproducciones</small></span></div>
+            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">245<small>mil reproducciones</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/yipio-3.mp4" aria-label="Reel de Yipio"></video>
-            <span class="overlay"><span>@yipio</span><span>245K ▶</span></span>
+            <span class="overlay"><span>@yipio</span><span style="display:flex;align-items:center;gap:4px">245K <svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span></span>
           </div>
-          <span class="meta"><span>Yipio</span><span>Ver ↗</span></span>
+          <span class="meta"><span>Yipio</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/matuvenao/reel/DfVmDGDgC3o/" target="_blank" rel="noopener">
           <div class="frame slot">
-            <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"></span><span class="views cond">Shows<small>Uruguay y Argentina</small></span></div>
+            <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">Shows<small>Uruguay y Argentina</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/matu-3.mp4" aria-label="Reel de Matu Venao"></video>
-            <span class="overlay"><span>@matuvenao</span><span>▶</span></span>
+            <span class="overlay"><span>@matuvenao</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span>
           </div>
-          <span class="meta"><span>Matu Venao</span><span>Ver ↗</span></span>
+          <span class="meta"><span>Matu Venao</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
       </div>
       <p class="src">Reproducciones según Instagram, noviembre 2026.</p>
@@ -403,7 +426,7 @@ footer .wrap{padding-block:56px 32px}
 
   <section class="caps" id="servicios">
     <div class="wrap">
-      <div class="label">Elegí lo que necesitás</div>
+      <h2 class="serif">Siete servicios. Elegís los que tu marca necesita, no los que vendemos nosotros.</h2>
       <div class="grid">
         <ul class="words" role="tablist" aria-label="Servicios">
           <li><button role="tab" id="t-ideamos" aria-selected="true" aria-controls="cap-panel" data-k="ideamos">Ideamos</button></li>
@@ -439,20 +462,21 @@ footer .wrap{padding-block:56px 32px}
         <div class="week"><span class="n">Paso 3</span><h3 class="cond">Producción</h3><p>Hacemos lo acordado: ideas, rodaje, edición, diseño o publicación. Vos aprobás todo antes de que salga.</p></div>
         <div class="week"><span class="n">Paso 4</span><h3 class="cond">Ajuste</h3><p>Cada mes miramos qué funcionó y ajustamos el plan. Si necesitás más o menos, se cambia.</p></div>
       </div>
-      <p class="loop"><span aria-hidden="true">↻</span> El plan cambia cuando tu negocio cambia.</p>
+      <p class="loop"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 12a9 9 0 0 1-15 6.7L3 16M21 3v5h-5M3 21v-5h5"/></svg> El plan cambia cuando tu negocio cambia.</p>
     </div>
   </section>
 
   <section class="talk" id="hablemos">
     <div class="wrap grid">
-      <h2 class="serif">Hable<em>mos</em></h2>
+      <h2>Hable<em>mos</em></h2>
       <div class="side">
         <p>Contanos qué hace tu emprendimiento y qué te está faltando. Te respondemos en el día con una propuesta a medida.</p>
         <div class="contact-rows">
-          <div class="row"><span class="k">WhatsApp</span><span class="v" id="c-wa">+598 99 000 000</span><button class="copy" data-copy="c-wa" type="button">Copiar</button></div>
-          <div class="row"><span class="k">Email</span><span class="v" id="c-mail">hola@unico.uy</span><button class="copy" data-copy="c-mail" type="button">Copiar</button></div>
+          <div class="row"><span class="k">WhatsApp</span><span class="v" id="c-wa">+598 99 000 000</span><button class="copy" data-copy="c-wa" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar</button></div>
+          <div class="row"><span class="k">Email</span><span class="v" id="c-mail">hola@unico.uy</span><button class="copy" data-copy="c-mail" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar</button></div>
           <div class="row"><span class="k">Instagram</span><span class="v">@unico.uy</span><span></span></div>
         </div>
+        <p class="src" style="margin-top:14px">Datos de ejemplo — se reemplazan por los reales de ÚNICO antes de publicar.</p>
       </div>
     </div>
   </section>
@@ -478,7 +502,7 @@ footer .wrap{padding-block:56px 32px}
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Reels: each video reveals itself only once its file loads; otherwise the designed fallback stays. */
+  /* Reels/work videos: each reveals itself only once its file loads; otherwise the designed fallback stays. */
   var vids = Array.prototype.slice.call(document.querySelectorAll('video.media'));
   vids.forEach(function(v){
     v.addEventListener('loadeddata', function(){
@@ -532,16 +556,18 @@ footer .wrap{padding-block:56px 32px}
     });
   });
   show('ideamos');
-  if(!reduce){ auto = setInterval(function(){ i=(i+1)%tabs.length; show(tabs[i].dataset.k); }, 3200); }
+  if(!reduce){ auto = setInterval(function(){ i=(i+1)%tabs.length; show(tabs[i].dataset.k); }, 3400); }
 
   /* Copy buttons */
   document.querySelectorAll('.copy').forEach(function(btn){
     btn.addEventListener('click', function(){
       var el = document.getElementById(btn.dataset.copy); if(!el) return;
       var txt = el.textContent.trim();
-      function selectIt(){ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Seleccionado'; }
+      var label = btn.lastChild;
+      function setLabel(t){ if(label && label.nodeType===3) label.textContent = t; }
+      function selectIt(){ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); setLabel('Seleccionado'); }
       try{
-        navigator.clipboard.writeText(txt).then(function(){ btn.textContent='Copiado'; setTimeout(function(){btn.textContent='Copiar';},1600); }, selectIt);
+        navigator.clipboard.writeText(txt).then(function(){ setLabel('Copiado'); setTimeout(function(){ setLabel('Copiar'); },1600); }, selectIt);
       }catch(e){ selectIt(); }
     });
   });
