@@ -2,10 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>ÚNICO Agencia</title>
+<title>BRUTAL Agencia</title>
+<link rel="icon" type="image/svg+xml" href="marca/brutal-isotipo-verde.svg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ÚNICO. Tu marca es única y nosotros lo sabemos. Estrategia, producción y diseño para redes sociales, a la medida de cada marca.">
+<meta name="description" content="BRUTAL. Tu marca es única y nosotros lo sabemos. Estrategia, producción y diseño para redes sociales, a la medida de cada marca.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap">
@@ -29,6 +30,9 @@
   --paper:#F5F5F7;      /* primary type on dark, ground of the paper band */
   --mute:#8C8C92;       /* secondary type on dark */
   --mute-dark:#5E5E64;  /* secondary type on paper */
+  --green:#4b7f52;      /* acento de marca */
+  --green-hi:#6fae78;   /* el mismo verde, aclarado para texto sobre negro */
+  --green-deep:#0f1812; /* fondo de sección: negro teñido de verde */
   --display:"Archivo","Arial Narrow",sans-serif;
   --serif:"Bodoni Moda","Times New Roman",Georgia,serif;
   --sans:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -38,12 +42,14 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+/* iOS Safari ignores overflow on body for the viewport; clip on html stops sideways scroll without breaking the sticky nav. */
+html{overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
 a{color:inherit}
 
 /* Browser surfaces carry the world too: selection, focus, scrollbar, caret. */
-::selection{background:var(--paper);color:var(--ink)}
+::selection{background:var(--green);color:var(--paper)}
 :focus-visible{outline:2px solid var(--paper);outline-offset:3px;border-radius:2px}
 html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -53,6 +59,9 @@ input,textarea{caret-color:var(--paper)}
 
 .wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 @media (min-width:900px){.wrap{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}}
+/* Safe frame scales with the viewport: the 1440px frame at 1920px wide (~76vw) keeps the same proportion
+   on smaller desktops instead of running edge to edge. */
+@media (min-width:1200px){.wrap{max-width:min(var(--max),75.7vw)}}
 
 .cond{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.88}
 .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
@@ -61,11 +70,13 @@ input,textarea{caret-color:var(--paper)}
 /* Header */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--ink) 80%,transparent);backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
-.logo{font-size:28px;text-decoration:none;line-height:1}
+.logo{display:block;text-decoration:none;color:var(--paper);line-height:0}
+.logotipo{display:block;width:auto;height:100%}
+.logo .logotipo{height:22px}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;color:var(--mute);transition:color .2s var(--ease);font-size:15px}
 .nav ul a:hover{color:var(--paper)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);text-decoration:none;padding:10px 18px;border-radius:999px;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:1;transition:transform .25s var(--ease),background .25s}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--paper);text-decoration:none;padding:10px 18px;border-radius:999px;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:1;transition:transform .25s var(--ease),background .25s}
 .btn:hover{transform:translateY(-1px)}
 @media (max-width:820px){.nav ul{display:none}}
 
@@ -77,12 +88,96 @@ input,textarea{caret-color:var(--paper)}
 .hero-foot p{margin:0;max-width:34ch;font-size:clamp(24px,2.6vw,36px);line-height:1.12}
 .hero-foot .meta{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:14px}
 .hero-foot .meta span{display:flex;align-items:center;gap:8px}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--paper);display:inline-block;flex:none}
+.dot{width:6px;height:6px;border-radius:50%;background:#5b8a6f;display:inline-block;flex:none}
 @media (min-width:900px){.hero-foot{grid-template-columns:1.3fr 1fr}.hero-foot .meta{justify-content:flex-end}}
 
+/* Concrete wall behind the whole hero. Darkened toward the left so the white claim keeps its contrast;
+   lighter on the right so the stickers read as stuck to raw concrete. */
+.hero{position:relative;isolation:isolate;background:#3a3a3c url("img/concrete.webp") center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(10,10,11,.78) 0%,rgba(10,10,11,.62) 45%,rgba(10,10,11,.38) 100%),
+  radial-gradient(120% 90% at 70% 40%,transparent 40%,rgba(10,10,11,.55) 100%),
+  linear-gradient(180deg,transparent 70%,rgba(10,10,11,.6) 100%)}
+@media (max-width:999px){.hero{background-image:url("img/concrete-sm.webp")}
+  .hero::before{background:linear-gradient(180deg,rgba(10,10,11,.75),rgba(10,10,11,.5) 45%,rgba(10,10,11,.72))}}
+.hero .hero-foot{border-top-color:rgba(245,245,247,.22)}
+.hero .hero-foot .meta{color:#B4B4BA}
+
+/* Sticker wall — clients and jobs slapped next to the claim. */
+.hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,56px);align-items:center}
+@media (min-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+  .hero h1{font-size:clamp(56px,6.94vw,132px)}
+}
+.wall{position:relative;width:100%;aspect-ratio:1/.92;max-width:640px;justify-self:center;touch-action:manipulation}
+/* The pile lives on a board. On phones the board is the wall and scales with it; on desktop it is a fixed
+   640px board (its size at 1080p), centred on the wall and allowed to overflow, so stickers keep their real
+   size while the page scales down around them. */
+.board{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1/.92;transform:translate(-50%,-50%)}
+@media (min-width:1000px){
+  .wall{justify-self:end;aspect-ratio:auto;align-self:stretch;min-height:min(589px,30.7vw)}
+  .board{width:640px}
+}
+.stk{position:absolute;left:var(--x);top:var(--y);width:var(--w);display:block;z-index:var(--z,1);
+  --rx:0deg;--ry:0deg;--s:1;--mx:50%;--my:50%;
+  transform:translate(var(--fx,0px),var(--fy,0px)) perspective(800px) rotate(calc(var(--r) * var(--rk,1))) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));
+  transition:transform .45s var(--ease),filter .35s var(--ease),opacity .35s var(--ease);
+  -webkit-tap-highlight-color:transparent;outline:none}
+.wall-cta{position:absolute;left:40%;top:80%;z-index:10}
+.wall.has-on .wall-cta{opacity:.45;transition:opacity .35s var(--ease)}
+.stk img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+/* Peel shader: a WebGL canvas drawn over the PNG, padded so the lifted flap can leave the sticker's box.
+   At rest it renders the PNG untouched; the <img> stays underneath as layout and as the no-WebGL fallback. */
+.stk canvas{position:absolute;left:-12%;top:-12%;width:124%;height:124%;pointer-events:none}
+.stk.gl img{visibility:hidden}
+.stk.gl::after{display:none}
+/* Gloss: a light spot masked to the sticker's own silhouette, following the pointer. */
+.stk::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);
+  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),rgba(255,255,255,.12) 28%,transparent 55%);
+  -webkit-mask:var(--src) center/100% 100% no-repeat;mask:var(--src) center/100% 100% no-repeat;mix-blend-mode:screen}
+.stk.on{--s:1.35;z-index:20;transition:transform .12s linear,filter .35s var(--ease),opacity .35s var(--ease);
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.7)) drop-shadow(0 0 22px rgba(245,245,247,.22)) brightness(1.06)}
+.stk.on::after{opacity:1}
+.stk:focus-visible{--s:1.1;z-index:20;filter:drop-shadow(0 0 0 var(--paper)) drop-shadow(0 0 3px var(--paper)) drop-shadow(0 14px 22px rgba(0,0,0,.7))}
+.wall.has-on .stk:not(.on){opacity:.45;filter:grayscale(.6)}
+/* Slap-on entrance */
+@keyframes slap{0%{opacity:0;transform:perspective(800px) rotate(calc(var(--r) - 14deg)) scale(1.5)}70%{opacity:1;transform:perspective(800px) rotate(calc(var(--r) + 2deg)) scale(.97)}100%{opacity:1;transform:perspective(800px) rotate(var(--r)) scale(1)}}
+.stk{animation:slap .55s var(--ease) both;animation-delay:calc(.25s + var(--i) * .12s)}
+.stk.on,.stk.done{animation:none}
+
+.tip{position:fixed;left:0;top:0;z-index:70;width:300px;max-width:calc(100vw - 24px);pointer-events:none;
+  background:var(--ink-2);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);opacity:0;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(.96);
+  transform-origin:var(--ox,0) var(--oy,0);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.tip.show{opacity:1;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(1)}
+/* Touch focus mode: the card and the sticker move to fixed spots on screen (card on top, sticker centred
+   below it) over a backdrop; tapping the backdrop closes, tapping the sticker or the card opens the site. */
+.stk-backdrop{position:fixed;inset:0;z-index:30;background:rgba(10,10,11,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease);touch-action:none}
+.hero.focus-on{z-index:55}
+.hero.focus-on .stk-backdrop{opacity:1;pointer-events:auto}
+.wall.focus .board{z-index:40}
+.wall.focus .wall-cta{opacity:0;pointer-events:none}
+.stk.on.focus{--rk:.25;z-index:40;opacity:1;transition:transform .5s var(--ease),filter .35s var(--ease),opacity .35s var(--ease);
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.wall.focus .stk:not(.focus){opacity:0;pointer-events:none}
+.tip.tap{pointer-events:auto;transform-origin:50% 0;cursor:pointer}
+.tip.tap .tip-url{color:var(--paper)}
+.tip-imgs{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--ink)}
+.tip-imgs:empty{display:none}
+.tip-imgs img{width:100%;height:130px;object-fit:cover;display:block}
+.tip-body{display:grid;gap:4px;padding:12px 14px 14px}
+.tip-name{font-size:30px;line-height:.9}
+.tip-proj{font-size:19px;font-style:italic;line-height:1.15}
+.tip-row{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12px;color:var(--mute)}
+.tip-url::after{content:" ↗"}
+.tip-url:empty::after{content:""}
+@media (prefers-reduced-motion:reduce){.stk{animation:none;transition:opacity .2s,filter .2s}.tip{transition:opacity .15s}}
+
 /* Client marquee */
-.marquee{border-block:1px solid var(--line);overflow:hidden;padding-block:22px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:64px;width:max-content;animation:slide 36s linear infinite}
+.marquee{background:var(--green);overflow:hidden;padding-block:22px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;align-items:center;gap:64px;width:max-content;animation:slide 36s linear infinite}
+.track span{line-height:1}
 .track span{font-size:clamp(26px,3.2vw,42px);white-space:nowrap;color:var(--paper);opacity:.92}
 .track .s{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.01em;font-weight:400;opacity:.5}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -101,13 +196,15 @@ input,textarea{caret-color:var(--paper)}
 .work{padding-block:0 clamp(76px,10vw,136px)}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
 .sec-head h2{margin:0;font-size:clamp(44px,6.4vw,92px)}
+/* Section separation: a green rule opens each section on black, tinted-green bands alternate with them. */
+.work{border-top:3px solid var(--green);padding-top:clamp(56px,7vw,96px)}
 .sec-head p{margin:0;color:var(--mute);max-width:38ch;font-size:16px}
 .cases{display:grid;grid-template-columns:1fr;gap:16px}
 @media (min-width:720px){.cases{grid-template-columns:repeat(3,1fr)}}
 .case{display:flex;flex-direction:column;text-decoration:none;min-width:0;group:case}
 .poster{position:relative;aspect-ratio:4/5;max-width:100%;background:var(--ink-2);border:1px solid var(--line);overflow:hidden;display:flex;transition:border-color .3s var(--ease)}
 .case:hover .poster{border-color:var(--line-strong)}
-.rail{flex:0 0 36px;background:var(--paper);color:var(--ink);overflow:hidden;position:relative;z-index:2}
+.rail{flex:0 0 36px;background:var(--green);color:var(--paper);overflow:hidden;position:relative;z-index:2}
 .rail .v{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font-size:21px;letter-spacing:.01em;text-transform:none;animation:rise 20s linear infinite}
 @keyframes rise{from{transform:translateX(-50%) rotate(180deg) translateY(0)}to{transform:translateX(-50%) rotate(180deg) translateY(-50%)}}
 @media (prefers-reduced-motion:reduce){.rail .v{animation:none}}
@@ -126,6 +223,12 @@ input,textarea{caret-color:var(--paper)}
 .face .badge{position:absolute;left:14px;bottom:14px;z-index:2;display:none;gap:8px;align-items:center;background:rgba(10,10,11,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px}
 .ready .badge{display:inline-flex}
 .case:hover .fallback,.case:hover .media{transform:scale(1.03)}
+/* Fotos reales de cada cliente debajo de la placa, con un velo para leer el texto */
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.face .photo~.fallback,.frame .photo~.fallback{background:linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,0) 26%,rgba(10,10,11,0) 42%,rgba(10,10,11,.9) 100%)}
+.photo~.fallback .grain{display:none}
+.photo~.fallback .top,.photo~.fallback .who{color:var(--paper)}
+.case:hover .photo,.reel:hover .photo{transform:scale(1.03)}
 .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .cap .serif{font-size:23px;line-height:1.1}
 .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -137,9 +240,12 @@ input,textarea{caret-color:var(--paper)}
 .src{margin-top:18px;font-size:12px;color:var(--mute)}
 
 /* Reels */
-.reels{padding-block:0 clamp(76px,10vw,136px)}
+.reels{padding-block:clamp(76px,10vw,136px);background:var(--green-deep);border-top:3px solid var(--green)}
+.reels .sec-head h2{color:var(--green)}
 .reels .sec-head h2 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:400;letter-spacing:-.015em}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px) / 4);gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+@media (min-width:1080px){.strip{grid-auto-columns:calc((100% - 60px) / 6)}}
 @media (max-width:719px){.strip{grid-auto-columns:62%}}
 .reel{scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-width:0}
 .frame{position:relative;aspect-ratio:9/16;max-width:100%;border-radius:16px;overflow:hidden;background:var(--ink-2);border:1px solid var(--line);transition:border-color .3s var(--ease)}
@@ -161,38 +267,46 @@ input,textarea{caret-color:var(--paper)}
 .reel:hover .meta .icon{transform:translate(2px,-2px)}
 
 /* Statement */
-.statement{padding-block:clamp(84px,11vw,160px);text-align:center;border-top:1px solid var(--line)}
+.statement{padding-block:clamp(84px,11vw,160px);text-align:center;border-top:3px solid var(--green)}
 .statement h2{margin:0 auto;font-size:clamp(50px,9vw,138px);max-width:13ch}
-.statement h2 mark{background:var(--paper);color:var(--ink);padding:0 .08em;display:inline-block;line-height:.92}
+.statement h2 mark{background:var(--green);color:var(--paper);padding:0 .08em;display:inline-block;line-height:.92}
 .statement .serif{font-size:clamp(26px,3.2vw,44px);margin:26px 0 0;color:var(--paper);font-style:italic}
 .statement p.body{max-width:58ch;margin:22px auto 0;color:var(--mute);line-height:1.65}
 
 /* Services — the heading itself carries the weight; no eyebrow riding above it. */
-.caps{background:var(--paper);color:var(--ink)}
+.caps{background:var(--green);color:var(--paper)}
 .caps .wrap{padding-block:clamp(76px,9vw,132px)}
 .caps h2{margin:0 0 20px;font-size:clamp(34px,4.2vw,56px);max-width:16ch;line-height:1.12}
 .caps .grid{display:grid;gap:40px}
 @media (min-width:960px){.caps .grid{grid-template-columns:1.25fr 1fr;align-items:center}}
 .words{display:flex;flex-direction:column;align-items:flex-start;list-style:none;margin:0;padding:0}
-.words button{all:unset;cursor:pointer;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;font-size:clamp(46px,7vw,106px);color:var(--mute-dark);transition:color .3s var(--ease)}
-.words button:hover{color:var(--ink)}
-.words button[aria-selected="true"]{color:var(--ink)}
-.words button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+/* Rectangular dash bullet on each service */
+.words li{display:flex;align-items:center;gap:.28em;font-size:clamp(46px,7vw,106px)}
+.words li::before{content:"";flex:0 0 auto;width:.32em;height:.09em;background:currentColor;color:rgba(245,245,247,.7);transform:translateY(-.04em);transition:color .3s var(--ease)}
+.words li:has(button[aria-selected="true"])::before,.words li:hover::before{color:var(--paper)}
+.words button{all:unset;cursor:pointer;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;font-size:clamp(46px,7vw,106px);color:rgba(245,245,247,.7);transition:color .3s var(--ease)}
+.words button:hover{color:var(--paper)}
+.words button[aria-selected="true"]{color:var(--paper)}
+.words button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
 .panel{max-width:46ch}
 .panel .k{font-family:var(--serif);font-style:italic;font-size:clamp(28px,2.8vw,38px);line-height:1.1;margin:0 0 14px}
-.panel p{margin:0;color:var(--mute-dark);font-size:16px;line-height:1.6}
+.panel p{margin:0;color:rgba(245,245,247,.92);font-size:16px;line-height:1.6}
 .panel ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.panel li{display:flex;gap:10px;align-items:baseline;border-top:1px solid rgba(10,10,11,.12);padding-top:8px;font-size:15px}
-.panel li::before{content:"";width:6px;height:6px;background:var(--ink);border-radius:50%;flex:0 0 6px;transform:translateY(-2px)}
-.caps .note{margin-top:44px;display:grid;gap:16px;border-top:1px solid rgba(10,10,11,.14);padding-top:26px}
+.panel li{display:flex;gap:10px;align-items:baseline;border-top:1px solid rgba(245,245,247,.18);padding-top:8px;font-size:15px}
+.panel li::before{content:"";width:12px;height:3px;background:var(--paper);flex:0 0 12px;transform:translateY(-4px)}
+.caps .note{margin-top:44px;display:grid;gap:16px;border-top:1px solid rgba(245,245,247,.2);padding-top:26px}
 @media (min-width:900px){.caps .note{grid-template-columns:1fr 1fr;align-items:baseline}}
 .caps .note .serif{font-size:clamp(24px,2.4vw,32px);line-height:1.1;margin:0;font-style:italic}
-.caps .note p{margin:0;color:var(--mute-dark);font-size:15px;line-height:1.6;max-width:52ch}
+.caps .note p{margin:0;color:rgba(245,245,247,.92);font-size:15px;line-height:1.6;max-width:52ch}
 
 /* Method */
-.method{padding-block:clamp(84px,10vw,144px)}
+.method{padding-block:clamp(84px,10vw,144px);background:var(--green-deep)}
 .method .head{display:grid;gap:24px;margin-bottom:52px}
-.method h2{margin:0;font-size:clamp(44px,6vw,86px)}
+.method h2{margin:0;font-size:clamp(52px,6vw,86px)}
+/* The title of the steps: green bar under it so on phones it reads as the heading of the list below. */
+.method h2::after{content:"";display:block;width:72px;height:6px;background:var(--green);margin-top:18px}
+.week .n{color:var(--green-hi)!important;font-weight:600}
+@media (max-width:899px){.method .head{margin-bottom:36px}.method h2{font-size:clamp(56px,15vw,86px)}}
 .method .head .serif{font-size:clamp(24px,2.4vw,34px);margin:0;color:var(--mute);font-style:italic}
 @media (min-width:900px){.method .head{grid-template-columns:1fr 1fr;align-items:end}}
 .weeks{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
@@ -207,18 +321,25 @@ input,textarea{caret-color:var(--paper)}
 .method .loop{margin-top:30px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:10px}
 
 /* Contact */
-.talk{border-top:1px solid var(--line);padding-block:clamp(84px,11vw,160px)}
-.talk .grid{display:grid;gap:40px}
-@media (min-width:960px){.talk .grid{grid-template-columns:1.3fr 1fr;align-items:end}}
-.talk h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(88px,15vw,232px);line-height:.86;letter-spacing:-.02em}
+.talk{border-top:3px solid var(--green);padding-block:clamp(84px,11vw,160px)}
+.talk .grid{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){.talk .grid{grid-template-columns:minmax(0,1fr) clamp(320px,30vw,440px);column-gap:clamp(40px,4vw,72px);align-items:end}}
+.talk h2{margin:0;color:var(--green);font-family:var(--serif);font-weight:400;font-size:min(clamp(88px,15vw,232px),20vw);line-height:.86;letter-spacing:-.02em}
 .talk h2 em{font-style:italic}
+@media (min-width:960px){.talk h2{font-size:clamp(88px,8.5vw,200px)}}
 .talk .side p{margin:0 0 24px;color:var(--mute);max-width:40ch;font-size:17px;line-height:1.6}
 .contact-rows{display:grid;border-top:1px solid var(--line)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .row .k{color:var(--mute);font-size:13px}
-.row .v{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:700;font-size:25px;letter-spacing:0;user-select:all;text-transform:uppercase}
+.row .v{font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:700;font-size:25px;letter-spacing:0;user-select:all;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+#c-mail,#c-ig{text-transform:none;letter-spacing:.01em}
 .copy{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;transition:color .2s var(--ease),border-color .2s var(--ease)}
 .copy:hover{color:var(--paper);border-color:var(--line-strong)}
+.talk-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn-lg{font-size:18px;padding:14px 22px}
+.btn-lg .icon{width:20px;height:20px}
+.btn-ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--paper)}
 
 /* Footer */
 footer{border-top:1px solid var(--line)}
@@ -227,7 +348,8 @@ footer .wrap{padding-block:56px 32px}
 @media (min-width:900px){.f-grid{grid-template-columns:1.6fr repeat(4,1fr)}}
 .f-logo{grid-column:1/-1}
 @media (min-width:900px){.f-logo{grid-column:auto}}
-.f-logo .cond{font-size:clamp(64px,7vw,108px);display:block}
+.f-mark{display:block;color:var(--paper);max-width:380px}
+.f-mark .logotipo{width:100%;height:auto}
 .f-logo p{color:var(--mute);margin:14px 0 0;max-width:30ch;font-size:14px;line-height:1.55}
 .f-col h4{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;letter-spacing:-.01em}
 .f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
@@ -246,7 +368,7 @@ footer .wrap{padding-block:56px 32px}
 
 <header class="nav">
   <div class="wrap">
-    <a href="#top" class="logo cond">Único<sup style="font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:0;vertical-align:top">®</sup></a>
+    <a href="#top" class="logo" aria-label="BRUTAL, ir al inicio"><svg class="logotipo" viewBox="0 -23.5 5800 1247" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 -23.5H610A290 290 0 0 1 610 556.5H0ZM0 643.5H610A290 290 0 0 1 610 1223.5H0ZM900.00 1200.00L900.00 0.00L1424.00 0.00Q1600.00 0.00 1700.00 88.00Q1800.00 176.00 1800.00 376.00Q1800.00 616.00 1604.00 724.00L1800.00 1200.00L1500.00 1200.00L1308.00 748.00L1200.00 748.00L1200.00 1200.00L900.00 1200.00ZM1200.00 448.00L1424.00 448.00Q1460.00 448.00 1480.00 428.00Q1500.00 408.00 1500.00 376.00Q1500.00 340.00 1480.00 320.00Q1460.00 300.00 1424.00 300.00L1200.00 300.00L1200.00 448.00ZM2352.00 1200.00L1800.00 1200.00L1800.00 0.00L2100.00 0.00L2100.00 648.00Q2100.00 792.00 2156.00 846.00Q2212.00 900.00 2352.00 900.00Q2476.00 900.00 2538.00 842.00Q2600.00 784.00 2600.00 648.00L2600.00 0.00L2900.00 0.00L2900.00 648.00Q2900.00 924.00 2750.00 1062.00Q2600.00 1200.00 2352.00 1200.00ZM2900.00 1200.00L2900.00 0.00L3700.00 0.00L3700.00 300.00L3300.00 300.00L3300.00 1200.00L2900.00 1200.00ZM3700.00 1200.00L3700.00 0.00L4500.00 0.00L5000.00 1200.00L4700.00 1200.00L4568.00 900.00L4128.00 900.00L4000.00 1200.00L3700.00 1200.00ZM4352.00 344.00L4244.00 600.00L4460.00 600.00L4352.00 344.00ZM5000.00 1200.00L5000.00 0.00L5300.00 0.00L5300.00 900.00L5800.00 900.00L5800.00 1200.00L5000.00 1200.00Z"/></svg></a>
     <ul>
       <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#reels">Reels</a></li>
@@ -260,7 +382,55 @@ footer .wrap{padding-block:56px 32px}
 <main id="top">
   <section class="hero">
     <div class="wrap">
+      <div class="hero-grid">
       <h1 class="cond">Tu marca<br>es única<br>y nosotros<br><span class="fill">lo sabemos</span></h1>
+
+      <!-- Sticker wall: each sticker is a client or a job. Data lives on the element; JS builds the tooltip. -->
+      <div class="wall" aria-label="Clientes y trabajos"><div class="board">
+        <a class="stk" href="https://yipio.com.uy" target="_blank" rel="noopener"
+           style="--x:41.5%;--y:41.6%;--w:24%;--r:4deg;--i:3;--z:4"
+           data-name="Yipio" data-proj="Patotera · gira 2026/2027" data-tags="Gráficos · Web"
+           data-imgs="stickers/photos/patotera-1.webp stickers/photos/patotera-2.webp" data-url="yipio.com.uy">
+          <img src="stickers/patotera.png" alt="Patotera, de Yipio" draggable="false">
+        </a>
+        <a class="stk" href="https://matuvenao.com" target="_blank" rel="noopener"
+           style="--x:35%;--y:17%;--w:23%;--r:7deg;--i:0;--z:1"
+           data-name="Matu Venao" data-proj="Ranga · show de stand-up" data-tags="Flyers · Web"
+           data-imgs="stickers/photos/ranga-1.webp stickers/photos/ranga-2.webp" data-url="matuvenao.com">
+          <img src="stickers/ranga.png" alt="Ranga, de Matu Venao" draggable="false">
+        </a>
+        <a class="stk" href="https://matuvenao.com" target="_blank" rel="noopener"
+           style="--x:20.5%;--y:32.3%;--w:23%;--r:-8deg;--i:1;--z:2"
+           data-name="Matu Venao" data-proj="Katanga · gira" data-tags="Gráficos · Redes"
+           data-imgs="stickers/photos/katanga-1.webp stickers/photos/katanga-2.webp" data-url="matuvenao.com">
+          <img src="stickers/katanga.png" alt="Katanga, de Matu Venao" draggable="false">
+        </a>
+        <a class="stk" href="https://delipop.com.uy" target="_blank" rel="noopener"
+           style="--x:26.2%;--y:41.2%;--w:15.6%;--r:-6deg;--i:4;--z:5"
+           data-name="Delipop" data-proj="Sitio web" data-tags="Web · Fotos"
+           data-imgs="stickers/photos/delipop-1.webp stickers/photos/delipop-2.webp" data-url="delipop.com.uy">
+          <img src="stickers/delipop.png" alt="Delipop" draggable="false">
+        </a>
+        <a class="stk" href="https://falsofacu.github.io/blanes/" target="_blank" rel="noopener"
+           style="--x:56.8%;--y:27.8%;--w:12%;--r:-10deg;--i:2;--z:3"
+           data-name="B-LANES" data-proj="Identidad y propuesta comercial" data-tags="Identidad · Web"
+           data-imgs="stickers/photos/blanes-1.webp stickers/photos/blanes-2.webp" data-url="falsofacu.github.io/blanes">
+          <img src="stickers/blanes.png" alt="B-LANES" draggable="false">
+        </a>
+        <a class="btn wall-cta" href="#hablemos">¡Sumate!</a></div>
+      </div>
+      </div>
+
+      <div class="stk-backdrop" aria-hidden="true"></div>
+      <div class="tip" id="stk-tip" role="tooltip" aria-hidden="true">
+        <div class="tip-imgs"></div>
+        <div class="tip-body">
+          <span class="tip-name cond"></span>
+          <span class="tip-proj serif"></span>
+          <span class="tip-row"><span class="tip-tags"></span><span class="tip-url"></span></span>
+        </div>
+      </div>
+
       <div class="hero-foot">
         <p class="serif">Nos ocupamos de tus redes para que puedas concentrarte en tus clientes.</p>
         <div class="meta">
@@ -282,7 +452,7 @@ footer .wrap{padding-block:56px 32px}
 
   <section class="intro">
     <div class="wrap grid">
-      <h2 class="serif">Cada cliente nuestro recibe algo distinto. <em>Ese es el punto.</em></h2>
+      <h2 class="serif">Cada cliente nuestro recibe algo distinto.<br><em>Ese es el punto.</em></h2>
       <p>No vendemos un paquete único. Primero entendemos qué le falta a tu negocio. <strong>Después armamos el servicio justo</strong>: puede ser solo la edición, un paquete gráfico para arrancar, o tus redes de punta a punta.</p>
     </div>
   </section>
@@ -298,6 +468,7 @@ footer .wrap{padding-block:56px 32px}
           <div class="poster">
             <div class="rail" aria-hidden="true"><span class="v cond">Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio · Yipio ·</span></div>
             <div class="face slot">
+              <img class="photo" src="media/yipio-portada.webp" alt="" loading="lazy" decoding="async">
               <div class="fallback">
                 <div class="grain"></div>
                 <div class="top"><span>@yipio</span><span>Comedia</span></div>
@@ -318,6 +489,7 @@ footer .wrap{padding-block:56px 32px}
           <div class="poster">
             <div class="rail" aria-hidden="true"><span class="v cond">Matu Venao · Matu Venao · Matu Venao · Matu Venao · Matu Venao · Matu Venao · Matu Venao · Matu Venao · Matu Venao · Matu Venao ·</span></div>
             <div class="face slot">
+              <img class="photo" src="media/matu-portada.webp" alt="" loading="lazy" decoding="async">
               <div class="fallback">
                 <div class="grain"></div>
                 <div class="top"><span>@matuvenao</span><span>Stand-up</span></div>
@@ -338,6 +510,7 @@ footer .wrap{padding-block:56px 32px}
           <div class="poster">
             <div class="rail" aria-hidden="true"><span class="v cond">Delipop · Delipop · Delipop · Delipop · Delipop · Delipop · Delipop · Delipop · Delipop · Delipop · Delipop · Delipop · Delipop · Delipop ·</span></div>
             <div class="face">
+              <img class="photo" src="media/delipop-portada.webp" alt="" loading="lazy" decoding="async">
               <div class="fallback">
                 <div class="grain"></div>
                 <div class="top"><span>delipop.com.uy</span><span>Eventos</span></div>
@@ -359,36 +532,40 @@ footer .wrap{padding-block:56px 32px}
   <section class="reels" id="reels">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="cond">Reels <em>en acción</em></h2>
+        <h2 class="cond">Reels&nbsp; <em>en acción</em></h2>
         <p>Una selección de lo que publicamos con Yipio y Matu Venao. Tocá cualquiera para verlo en Instagram.</p>
       </div>
       <div class="strip" role="list">
-        <a class="reel" role="listitem" href="https://www.instagram.com/yipio/reel/De7_aDFsdtw/" target="_blank" rel="noopener">
+        <a class="reel" role="listitem" href="https://www.instagram.com/reel/DfQIys5PBF0/" target="_blank" rel="noopener">
           <div class="frame slot">
-            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">348<small>mil reproducciones</small></span></div>
+            <img class="photo" src="media/reel-yipio-farmacia.webp" alt="" loading="lazy" decoding="async">
+            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">Sketch<small>humor en la farmacia</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/yipio-1.mp4" aria-label="Reel de Yipio"></video>
-            <span class="overlay"><span>@yipio</span><span style="display:flex;align-items:center;gap:4px">348K <svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span></span>
+            <span class="overlay"><span>@yipio</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span>
           </div>
           <span class="meta"><span>Yipio</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/matuvenao/reel/DfgAIE7ksrn/" target="_blank" rel="noopener">
           <div class="frame slot">
+            <img class="photo" src="media/reel-matu-1.jpg" alt="" loading="lazy" decoding="async">
             <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">Ranga<small>gira 2026</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/matu-1.mp4" aria-label="Reel de Matu Venao"></video>
             <span class="overlay"><span>@matuvenao</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span>
           </div>
           <span class="meta"><span>Matu Venao</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
-        <a class="reel" role="listitem" href="https://www.instagram.com/yipio/reel/De0NteVRfuw/" target="_blank" rel="noopener">
+        <a class="reel" role="listitem" href="https://www.instagram.com/reel/DfAhTbZgTzE/" target="_blank" rel="noopener">
           <div class="frame slot">
-            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">334<small>mil reproducciones</small></span></div>
+            <img class="photo" src="media/reel-yipio-patotera.webp" alt="" loading="lazy" decoding="async">
+            <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">Patotera<small>Paseo La Plaza</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/yipio-2.mp4" aria-label="Reel de Yipio"></video>
-            <span class="overlay"><span>@yipio</span><span style="display:flex;align-items:center;gap:4px">334K <svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span></span>
+            <span class="overlay"><span>@yipio</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span>
           </div>
           <span class="meta"><span>Yipio</span><span style="display:flex;align-items:center;gap:4px">Ver <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/matuvenao/reel/DfavuEAjQFR/" target="_blank" rel="noopener">
           <div class="frame slot">
+            <img class="photo" src="media/reel-matu-2.jpg" alt="" loading="lazy" decoding="async">
             <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">Stand<small>up comedy</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/matu-2.mp4" aria-label="Reel de Matu Venao"></video>
             <span class="overlay"><span>@matuvenao</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span>
@@ -397,6 +574,7 @@ footer .wrap{padding-block:56px 32px}
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/yipio/reel/DfN6I65R-sp/" target="_blank" rel="noopener">
           <div class="frame slot">
+            <img class="photo" src="media/reel-yipio-teatro-movie.webp" alt="" loading="lazy" decoding="async">
             <div class="fallback"><div class="grain"></div><span class="who">@yipio</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">245<small>mil reproducciones</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/yipio-3.mp4" aria-label="Reel de Yipio"></video>
             <span class="overlay"><span>@yipio</span><span style="display:flex;align-items:center;gap:4px">245K <svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span></span>
@@ -405,6 +583,7 @@ footer .wrap{padding-block:56px 32px}
         </a>
         <a class="reel" role="listitem" href="https://www.instagram.com/matuvenao/reel/DfVmDGDgC3o/" target="_blank" rel="noopener">
           <div class="frame slot">
+            <img class="photo" src="media/reel-matu-3.jpg" alt="" loading="lazy" decoding="async">
             <div class="fallback"><div class="grain"></div><span class="who">@matuvenao</span><span class="play" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span><span class="views cond">Shows<small>Uruguay y Argentina</small></span></div>
             <video class="media" muted loop playsinline preload="metadata" src="media/matu-3.mp4" aria-label="Reel de Matu Venao"></video>
             <span class="overlay"><span>@matuvenao</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z" fill="currentColor" stroke="none"/></svg></span>
@@ -472,11 +651,14 @@ footer .wrap{padding-block:56px 32px}
       <div class="side">
         <p>Contanos qué hace tu emprendimiento y qué te está faltando. Te respondemos en el día con una propuesta a medida.</p>
         <div class="contact-rows">
-          <div class="row"><span class="k">WhatsApp</span><span class="v" id="c-wa">+598 99 000 000</span><button class="copy" data-copy="c-wa" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar</button></div>
-          <div class="row"><span class="k">Email</span><span class="v" id="c-mail">hola@unico.uy</span><button class="copy" data-copy="c-mail" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar</button></div>
-          <div class="row"><span class="k">Instagram</span><span class="v">@unico.uy</span><span></span></div>
+          <div class="row"><span class="k">WhatsApp</span><span class="v" id="c-wa">+598 98977866</span><button class="copy" data-copy="c-wa" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar</button></div>
+          <div class="row"><span class="k">Email</span><span class="v" id="c-mail">facundo.tabarez@brutal.uy</span><button class="copy" data-copy="c-mail" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar</button></div>
+          <div class="row"><span class="k">Instagram</span><span class="v" id="c-ig">@_brutal.uy</span><button class="copy" data-copy="c-ig" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar</button></div>
         </div>
-        <p class="src" style="margin-top:14px">Datos de ejemplo — se reemplazan por los reales de ÚNICO antes de publicar.</p>
+        <div class="talk-cta">
+          <a class="btn btn-lg" href="https://wa.me/59898977866?text=Hola%20BRUTAL%2C%20quiero%20hablar%20sobre%20mi%20marca" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6Z"/><path d="M9 8.6c.2 1.8 2.5 4.9 5.6 5.7l1.2-1.3-1.9-1-.9.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.9-1-1.9Z" fill="currentColor" stroke="none"/></svg>Escribinos por WhatsApp</a>
+          <a class="btn btn-lg btn-ghost" href="https://www.instagram.com/_brutal.uy/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>Ir a Instagram</a>
+        </div>
       </div>
     </div>
   </section>
@@ -486,15 +668,15 @@ footer .wrap{padding-block:56px 32px}
   <div class="wrap">
     <div class="f-grid">
       <div class="f-logo">
-        <span class="cond">Único<br>Agencia</span>
+        <span class="f-mark" role="img" aria-label="BRUTAL"><svg class="logotipo" viewBox="0 -23.5 5800 1247" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 -23.5H610A290 290 0 0 1 610 556.5H0ZM0 643.5H610A290 290 0 0 1 610 1223.5H0ZM900.00 1200.00L900.00 0.00L1424.00 0.00Q1600.00 0.00 1700.00 88.00Q1800.00 176.00 1800.00 376.00Q1800.00 616.00 1604.00 724.00L1800.00 1200.00L1500.00 1200.00L1308.00 748.00L1200.00 748.00L1200.00 1200.00L900.00 1200.00ZM1200.00 448.00L1424.00 448.00Q1460.00 448.00 1480.00 428.00Q1500.00 408.00 1500.00 376.00Q1500.00 340.00 1480.00 320.00Q1460.00 300.00 1424.00 300.00L1200.00 300.00L1200.00 448.00ZM2352.00 1200.00L1800.00 1200.00L1800.00 0.00L2100.00 0.00L2100.00 648.00Q2100.00 792.00 2156.00 846.00Q2212.00 900.00 2352.00 900.00Q2476.00 900.00 2538.00 842.00Q2600.00 784.00 2600.00 648.00L2600.00 0.00L2900.00 0.00L2900.00 648.00Q2900.00 924.00 2750.00 1062.00Q2600.00 1200.00 2352.00 1200.00ZM2900.00 1200.00L2900.00 0.00L3700.00 0.00L3700.00 300.00L3300.00 300.00L3300.00 1200.00L2900.00 1200.00ZM3700.00 1200.00L3700.00 0.00L4500.00 0.00L5000.00 1200.00L4700.00 1200.00L4568.00 900.00L4128.00 900.00L4000.00 1200.00L3700.00 1200.00ZM4352.00 344.00L4244.00 600.00L4460.00 600.00L4352.00 344.00ZM5000.00 1200.00L5000.00 0.00L5300.00 0.00L5300.00 900.00L5800.00 900.00L5800.00 1200.00L5000.00 1200.00Z"/></svg></span>
         <p>Agencia de redes a medida para emprendimientos. Hacemos lo que tu marca necesita.</p>
       </div>
       <div class="f-col"><h4>Sitio</h4><ul><li><a href="#trabajos">Trabajos</a></li><li><a href="#reels">Reels</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#hablemos">Contacto</a></li></ul></div>
       <div class="f-col"><h4>Clientes</h4><ul><li><a href="https://www.instagram.com/yipio/" target="_blank" rel="noopener">Yipio</a></li><li><a href="https://www.instagram.com/matuvenao/" target="_blank" rel="noopener">Matu Venao</a></li><li><a href="https://delipop.com.uy/" target="_blank" rel="noopener">Delipop</a></li></ul></div>
       <div class="f-col"><h4>Estudio</h4><ul><li>Montevideo</li><li>Uruguay</li><li>Lun a vie · 9 a 18</li></ul></div>
-      <div class="f-col"><h4>Redes</h4><ul><li><a href="#hablemos">Instagram</a></li><li><a href="#hablemos">TikTok</a></li><li><a href="#hablemos">LinkedIn</a></li></ul></div>
+      <div class="f-col"><h4>Redes</h4><ul><li><a href="https://www.instagram.com/_brutal.uy/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#hablemos">TikTok</a></li><li><a href="#hablemos">LinkedIn</a></li></ul></div>
     </div>
-    <div class="f-base"><span>© Único 2026</span><span>Hecho en Montevideo</span></div>
+    <div class="f-base"><span>© Brutal 2026</span><span>Hecho en Montevideo</span></div>
   </div>
 </footer>
 
@@ -557,6 +739,320 @@ footer .wrap{padding-block:56px 32px}
   });
   show('ideamos');
   if(!reduce){ auto = setInterval(function(){ i=(i+1)%tabs.length; show(tabs[i].dataset.k); }, 3400); }
+
+  /* Sticker wall: tilt + gloss follow the pointer; tooltip shows client, project and photos. */
+  (function(){
+    var wall = document.querySelector('.wall'); if(!wall) return;
+    var tip = document.getElementById('stk-tip');
+    var imgs = tip.querySelector('.tip-imgs');
+    var stks = Array.prototype.slice.call(wall.querySelectorAll('.stk'));
+    var current = null, armed = null;
+    var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+    /* Hover stays off until every sticker has finished its slap-on entrance. */
+    var ready = false, landed = 0;
+    function arm(){ if(ready) return; ready = true; stks.forEach(function(s){ s.classList.add('done'); }); }
+    stks.forEach(function(s){
+      s.style.setProperty('--src', 'url("' + s.querySelector('img').getAttribute('src') + '")');
+      s.addEventListener('animationend', function(){ s.classList.add('done'); if(++landed >= stks.length) arm(); }, {once:true});
+      (s.dataset.imgs || '').split(' ').forEach(function(u){ if(u){ var i = new Image(); i.src = u; } }); // warm the cache
+    });
+    if(reduce) arm();
+    setTimeout(arm, 2500); // fallback if an animationend never fires (e.g. hidden tab)
+
+    /* Peel shader. The sticker is the PNG exactly as supplied; the shader only bends it.
+       A fold line sweeps in from the edge nearest the pointer; past it the sticker rolls over a
+       small cylinder and lies back on itself, showing its paper back. Everything is derived from
+       the PNG's alpha, so dropping in a new PNG needs no other change. */
+    var PAD = 0.12;
+    var VS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+    var FS = [
+      'precision highp float;',
+      'varying vec2 v;uniform sampler2D T;uniform vec2 A;uniform vec2 D;uniform float K;uniform vec2 M;uniform float G;uniform float W;uniform vec2 S;',
+      'const float PI=3.14159265;',
+      'vec4 tx(vec2 p){vec2 u=p/A;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(0.);return texture2D(T,u);}',
+      'vec2 F(){float e=.5*(abs(D.x)*A.x+abs(D.y)*A.y);return .5*A+D*(e-K);}',
+      // Wrinkles: procedural height field (long glue creases, cross creases, fine paper grain) lit from
+      // the top-left; stronger near the sticker's edge, where real stickers bunch up.
+      'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float ns(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),u.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),u.x),u.y);}',
+      'float ht(vec2 p){p+=S;vec2 w=p+vec2(ns(p*.75),ns(p*.75+7.3))*.45;',
+      '  vec2 r=mat2(.8,-.6,.6,.8)*w;',
+      '  float h=ns(w*vec2(.8,1.8))*.5+ns(r*vec2(2.,.8))*.25;',
+      '  float c=1.-abs(ns(w*vec2(.95,2.5))*2.-1.);h+=pow(c,12.)*.045;',
+      '  float c2=1.-abs(ns(r*vec2(2.8,.9)+3.1)*2.-1.);h+=pow(c2,14.)*.03;',
+      '  return h;}',
+      'vec4 wr(vec4 c,vec2 p){if(W<=0.||c.a<=0.)return c;',
+      '  float r=.06;float m=min(min(tx(p+vec2(r,0.)).a,tx(p-vec2(r,0.)).a),min(tx(p+vec2(0.,r)).a,tx(p-vec2(0.,r)).a));',
+      '  float amp=(.55+.45*(1.-m))*W*.9;float e=.0035;',
+      '  float dx=ht(p+vec2(e,0.))-ht(p-vec2(e,0.));float dy=ht(p+vec2(0.,e))-ht(p-vec2(0.,e));',
+      '  vec3 n=normalize(vec3(-dx*amp,-dy*amp,2.*e*1.8));vec3 L=normalize(vec3(-.55,-.65,.75));',
+      '  float lum=clamp(dot(n,L)-L.z,-.28,.3);float sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),28.);',
+      '  c.rgb=c.rgb*(1.+.9*lum)+(sp*.16*amp)*c.a;return c;}',
+      'vec3 gl(vec2 s){return vec3(G*.32*exp(-dot((s-M)*A,(s-M)*A)/.05));}',
+      'float topA(vec2 q,float R,vec2 f,out float sh,out vec2 src){float d=dot(q-f,D);sh=1.;',
+      '  if(d<=0.){src=q+D*(PI*R-2.*d);return tx(src).a;}',
+      '  if(d<R){float t=asin(d/R);sh=.78+.22*cos(t);src=q+D*(R*(PI-t)-d);return tx(src).a;}',
+      '  src=q;return 0.;}',
+      'void main(){',
+      '  vec2 s=v*(1.+2.*'+PAD.toFixed(2)+')-'+PAD.toFixed(2)+';vec2 q=s*A;',
+      '  if(K<.0005){vec4 c=wr(tx(q),q);c.rgb+=gl(s)*c.a;gl_FragColor=c;return;}',
+      '  vec2 f=F();float R=K*.13+.006;float d=dot(q-f,D);',
+      // front: flat where still stuck, lower half of the curl where it lifts
+      '  vec4 fr=vec4(0.);',
+      '  if(d<=0.){fr=wr(tx(q),q);fr.rgb*=1.-.18*smoothstep(-R*2.5,0.,d);}',
+      '  else if(d<R){float t=asin(d/R);vec2 p=q+D*(R*t-d);fr=wr(tx(p),p);fr.rgb*=1.-.5*(t/(PI*.5));}',
+      '  fr.rgb+=gl(s)*fr.a;',
+      // soft shadow cast by the lifted flap
+      '  float d1;vec2 s1;float sa=topA(q-D*R*.55+vec2(0.,-.025),R,f,d1,s1)*.38;',
+      '  vec4 base=vec4(fr.rgb*(1.-sa*.8),fr.a);base=base+(1.-base.a)*vec4(0.,0.,0.,sa);',
+      // paper back on top; same piece of paper, so it is wrinkled too
+      '  float sh;vec2 sp;float ba=topA(q,R,f,sh,sp);',
+      '  float edge=smoothstep(0.,R*1.5,-d);',
+      '  vec4 bk=wr(vec4(vec3(.95,.95,.93)*sh*(.9+.1*edge)*ba,ba),sp);',
+      '  gl_FragColor=bk+(1.-bk.a)*base;',
+      '}'
+    ].join('\n');
+
+    function makePeel(stk){
+      var img = stk.querySelector('img');
+      var cv = document.createElement('canvas');
+      var gl = cv.getContext('webgl', {premultipliedAlpha:true, alpha:true, antialias:true});
+      if(!gl) return null;
+      function sh(t, src){ var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o);
+        if(!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+      var pr = gl.createProgram();
+      try{ gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); }
+      catch(err){ console.warn('peel shader', err); return null; }
+      gl.linkProgram(pr); gl.useProgram(pr);
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      var la = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+      var U = {}; ['T','A','D','K','M','G','W','S'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+      var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function(p){ gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE); });
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.clearColor(0,0,0,0);
+
+      var aspect = img.naturalWidth / img.naturalHeight;
+      // data-wrinkle="0" turns the crumpled-paper look off (e.g. if the PNG already has it); 1 = default.
+      var wrinkle = stk.dataset.wrinkle != null ? (parseFloat(stk.dataset.wrinkle) || 0) : 1;
+      var seed = [stks.indexOf(stk) * 3.17 + 1.3, stks.indexOf(stk) * 5.71 + 2.9]; // each sticker crumples differently
+      // state: current values ease toward targets
+      var st = {dx:.7, dy:-.7, k:0, g:0, mx:.5, my:.5}, tg = {dx:.7, dy:-.7, k:0, g:0, mx:.5, my:.5};
+      var hovering = false, pressing = false, raf = 0, resK = 1;
+
+      function size(){
+        var dpr = Math.min(window.devicePixelRatio || 1, 2) * 1.45 * resK; // headroom for the hover scale-up
+        var w = Math.round(img.offsetWidth * (1 + 2*PAD) * dpr), h = Math.round(img.offsetHeight * (1 + 2*PAD) * dpr);
+        if(w && h && (cv.width !== w || cv.height !== h)){ cv.width = w; cv.height = h; draw(); }
+      }
+      function draw(){
+        gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
+        var n = Math.hypot(st.dx, st.dy) || 1;
+        gl.uniform1i(U.T, 0); gl.uniform2f(U.A, aspect, 1); gl.uniform2f(U.D, st.dx/n, st.dy/n);
+        gl.uniform1f(U.K, st.k); gl.uniform2f(U.M, st.mx, st.my); gl.uniform1f(U.G, st.g);
+        gl.uniform1f(U.W, wrinkle); gl.uniform2f(U.S, seed[0], seed[1]);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      function tick(){
+        var moving = false;
+        for(var key in tg){ var dlt = tg[key] - st[key]; if(Math.abs(dlt) > 1e-4){ st[key] += dlt * (key === 'k' ? .16 : .22); moving = true; } else st[key] = tg[key]; }
+        draw(); raf = moving ? requestAnimationFrame(tick) : 0;
+      }
+      function kick(){ if(reduce){ for(var key in tg) st[key] = tg[key]; draw(); return; } if(!raf) raf = requestAnimationFrame(tick); }
+
+      stk.appendChild(cv); stk.classList.add('gl');
+      if('ResizeObserver' in window) new ResizeObserver(size).observe(img); else addEventListener('resize', size);
+      size();
+
+      return {
+        point: function(px, py){
+          // direction from the centre toward the pointer, in aspect-correct units
+          var vx = (px - .5) * aspect, vy = (py - .5);
+          var len = Math.hypot(vx, vy);
+          if(len > 1e-3){ tg.dx = vx/len; tg.dy = vy/len; }
+          var r = Math.min(1, Math.hypot((px - .5)*2, (py - .5)*2));
+          var near = r < .35 ? 0 : Math.pow((r - .35)/.65, 1.5); // closer to an edge = more lift
+          tg.k = pressing ? .42 : (.05 + .17 * near);
+          tg.mx = px; tg.my = py; kick();
+        },
+        res: function(k){ resK = Math.max(1, k / 1.35); size(); },
+        hover: function(onOff){ hovering = onOff; tg.g = onOff ? 1 : 0; if(!onOff){ tg.k = 0; pressing = false; } kick(); },
+        press: function(onOff){ pressing = onOff; tg.k = onOff ? .42 : (hovering ? .12 : 0); kick(); }
+      };
+    }
+    stks.forEach(function(s){
+      var img = s.querySelector('img');
+      function go(){ try{ s._peel = makePeel(s); }catch(err){ console.warn('peel', err); } }
+      if(img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, {once:true});
+    });
+
+    function fill(s){
+      tip.querySelector('.tip-name').textContent = s.dataset.name;
+      tip.querySelector('.tip-proj').textContent = s.dataset.proj;
+      tip.querySelector('.tip-tags').textContent = s.dataset.tags || '';
+      tip.querySelector('.tip-url').textContent = s.dataset.url || '';
+      imgs.innerHTML = '';
+      (s.dataset.imgs || '').split(' ').forEach(function(u){
+        if(!u) return; var im = document.createElement('img'); im.src = u; im.alt = ''; imgs.appendChild(im);
+      });
+    }
+    function place(x, y){
+      var w = tip.offsetWidth, h = tip.offsetHeight, pad = 12, off = 22;
+      var left = x + off, top = y + off, ox = '0', oy = '0';
+      if(left + w > innerWidth - pad){ left = x - off - w; ox = '100%'; }
+      if(top + h > innerHeight - pad){ top = y - off - h; oy = '100%'; }
+      left = Math.max(pad, Math.min(left, innerWidth - w - pad));
+      top = Math.max(pad, top);
+      tip.style.setProperty('--tx', left + 'px'); tip.style.setProperty('--ty', top + 'px');
+      tip.style.setProperty('--ox', ox); tip.style.setProperty('--oy', oy);
+    }
+    function on(s){
+      if(!ready) return;
+      if(current && current !== s) off(current);
+      current = s; s.classList.add('on','done'); wall.classList.add('has-on');
+      fill(s); tip.classList.add('show'); tip.setAttribute('aria-hidden','false');
+      s.setAttribute('aria-describedby','stk-tip');
+      if(s._peel) s._peel.hover(true);
+    }
+    var hero = wall.closest('.hero'), backdrop = hero.querySelector('.stk-backdrop'), focused = null;
+    function focusOn(s, e){
+      focused = s;
+      hero.classList.add('focus-on'); wall.classList.add('focus'); s.classList.add('focus'); tip.classList.add('tap');
+      var vw = innerWidth, vh = innerHeight, nav = document.querySelector('.nav');
+      var top0 = (nav ? nav.getBoundingClientRect().bottom : 0) + 16;
+      // card: centred, near the top
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      tip.style.setProperty('--tx', Math.round((vw - tw) / 2) + 'px'); tip.style.setProperty('--ty', Math.round(top0) + 'px');
+      // sticker: centred below the card, as big as the room allows (leaving margins to tap outside)
+      var img = s.querySelector('img'), w0 = img.offsetWidth, h0 = img.offsetHeight;
+      var room = vh - (top0 + th + 28) - 72;
+      var tw2 = Math.min(vw * .62, 300, room * w0 / h0);
+      var k = Math.max(1, tw2 / w0);
+      var r = s.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var ty = top0 + th + 28 + (h0 * k) / 2;
+      s.style.setProperty('--fx', Math.round(vw / 2 - cx) + 'px'); s.style.setProperty('--fy', Math.round(ty - cy) + 'px');
+      s.style.setProperty('--s', k.toFixed(3));
+      if(s._peel){
+        s._peel.res(k);
+        var px = e ? Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) : .9, py = e ? Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) : .1;
+        s._peel.point(px, py);
+      }
+    }
+    function focusOff(){
+      var s = focused; if(!s) return; focused = null;
+      hero.classList.remove('focus-on'); wall.classList.remove('focus'); s.classList.remove('focus'); tip.classList.remove('tap');
+      s.style.removeProperty('--fx'); s.style.removeProperty('--fy'); s.style.removeProperty('--s');
+      if(s._peel) s._peel.res(1);
+    }
+    tip.addEventListener('click', function(){ if(focused) window.open(focused.href, focused.target || '_self', 'noopener'); });
+    backdrop.addEventListener('click', function(){ if(armed){ off(armed); armed = null; } });
+
+    function off(s){
+      if(focused === s) focusOff();
+      if(s._peel) s._peel.hover(false);
+      s.classList.remove('on'); s.removeAttribute('aria-describedby');
+      s.style.setProperty('--rx','0deg'); s.style.setProperty('--ry','0deg');
+      if(current === s){ current = null; wall.classList.remove('has-on'); tip.classList.remove('show'); tip.setAttribute('aria-hidden','true'); }
+    }
+    function track(s, e){
+      var r = s.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      px = Math.max(0, Math.min(1, px)); py = Math.max(0, Math.min(1, py));
+      if(!reduce){
+        s.style.setProperty('--ry', ((px - .5) * 26).toFixed(2) + 'deg');
+        s.style.setProperty('--rx', ((.5 - py) * 22).toFixed(2) + 'deg');
+      }
+      s.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      s.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      if(s._peel) s._peel.point(px, py);
+      place(e.clientX, e.clientY);
+    }
+
+    stks.forEach(function(s){
+      s.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' || e.pointerType === 'pen'){ on(s); track(s, e); } });
+      s.addEventListener('pointermove', function(e){
+        if(e.pointerType === 'touch') return;
+        if(current !== s) on(s); // cursor was already resting here when the intro finished
+        if(current === s) track(s, e);
+      });
+      s.addEventListener('pointerleave', function(e){ if(e.pointerType !== 'touch' && focused !== s) off(s); });
+      /* Press and hold peels it further, like picking at the corner. */
+      s.addEventListener('pointerdown', function(e){ if(current === s && s._peel && e.pointerType !== 'touch') s._peel.press(true); });
+      s.addEventListener('pointerup', function(){ if(s._peel) s._peel.press(false); });
+      /* Touch: first tap shows the card, second tap follows the link. */
+      s.addEventListener('click', function(e){
+        if(fine) return;
+        if(armed !== s){
+          e.preventDefault(); armed = s; on(s); focusOn(s, e);
+        }
+      });
+      s.addEventListener('focus', function(){
+        if(!fine) return; // touch is handled by the tap focus mode
+        on(s); var r = s.getBoundingClientRect(); place(r.right - 22, r.top + r.height/2 - 22);
+      });
+      s.addEventListener('blur', function(){ if(focused === s) return; off(s); if(armed === s) armed = null; });
+    });
+    document.addEventListener('pointerdown', function(e){
+      if(armed && !armed.contains(e.target) && !tip.contains(e.target)){ off(armed); armed = null; }
+    });
+    addEventListener('scroll', function(){ if(current && !fine && !focused){ off(current); armed = null; } }, {passive:true});
+    addEventListener('resize', function(){ if(focused){ var s = focused; focusOff(); focusOn(s); } });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && current){ off(current); armed = null; } });
+  })();
+
+  /* Reels: endless strip. One copy of the set on each side; the strip drifts to the right on its own
+     (pauses while you hover, touch or focus it) and jumps back by exactly one set at the edges, so it never ends. */
+  (function(){
+    var strip = document.querySelector('.strip'); if(!strip) return;
+    var originals = Array.prototype.slice.call(strip.children);
+    function clone(el){
+      var c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); c.removeAttribute('role');
+      c.querySelectorAll('video').forEach(function(v){ v.remove(); });
+      return c;
+    }
+    var before = originals.map(clone), after = originals.map(clone);
+    before.forEach(function(c){ strip.insertBefore(c, originals[0]); });
+    after.forEach(function(c){ strip.appendChild(c); });
+    var setW = 0, pos = 0, paused = 0, visible = true, last = 0, resumeT = 0;
+    function measure(){ setW = originals[0].offsetLeft - before[0].offsetLeft; }
+    function wrap(x){ if(!setW) return x; while(x < setW * .5) x += setW; while(x >= setW * 1.5) x -= setW; return x; }
+    measure(); pos = setW; strip.scrollLeft = pos;
+    addEventListener('resize', function(){ var r = setW ? (strip.scrollLeft / setW) : 1; measure(); pos = wrap(r * setW); strip.scrollLeft = pos; });
+    strip.addEventListener('scroll', function(){
+      var sl = strip.scrollLeft;
+      if(Math.abs(sl - pos) > 2) pos = sl;           // the user scrolled
+      var w = wrap(pos);
+      if(w !== pos){ pos = w; strip.scrollLeft = Math.round(pos); }
+    }, {passive:true});
+    function hold(){ paused++; clearTimeout(resumeT); }
+    function release(delay){ clearTimeout(resumeT); resumeT = setTimeout(function(){ paused = 0; }, delay || 0); }
+    strip.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') hold(); });
+    strip.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse') release(300); });
+    strip.addEventListener('touchstart', hold, {passive:true});
+    strip.addEventListener('touchend', function(){ release(2500); }, {passive:true});
+    strip.addEventListener('focusin', hold);
+    strip.addEventListener('focusout', function(){ release(1000); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(strip);
+    }
+    if(reduce) return;
+    var SPEED = 32; // px per second
+    function tick(t){
+      var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      if(!paused && visible && setW){
+        pos = wrap(pos + SPEED * dt);
+        strip.scrollLeft = Math.round(pos);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
 
   /* Copy buttons */
   document.querySelectorAll('.copy').forEach(function(btn){
