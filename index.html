@@ -745,7 +745,7 @@ footer .wrap{padding-block:56px 32px}
     var tip = document.getElementById('stk-tip');
     var imgs = tip.querySelector('.tip-imgs');
     var stks = Array.prototype.slice.call(wall.querySelectorAll('.stk'));
-    var current = null, armed = null;
+    var current = null, armed = null, openY = 0;
     var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 
     /* Hover stays off until every sticker has finished its slap-on entrance. */
@@ -912,6 +912,7 @@ footer .wrap{padding-block:56px 32px}
     function on(s){
       if(!ready) return;
       if(current && current !== s) off(current);
+      if(current !== s) openY = scrollY;
       current = s; s.classList.add('on','done'); wall.classList.add('has-on');
       fill(s); tip.classList.add('show'); tip.setAttribute('aria-hidden','false');
       s.setAttribute('aria-describedby','stk-tip');
@@ -999,7 +1000,8 @@ footer .wrap{padding-block:56px 32px}
     document.addEventListener('pointerdown', function(e){
       if(armed && !armed.contains(e.target) && !tip.contains(e.target)){ off(armed); armed = null; }
     });
-    addEventListener('scroll', function(){ if(current && !fine && !focused){ off(current); armed = null; } }, {passive:true});
+    /* Any scroll hides the card (and closes the phone focus view); on desktop it comes back on the next mouse move over a sticker. */
+    addEventListener('scroll', function(){ if(current && Math.abs(scrollY - openY) > 8){ off(current); armed = null; } }, {passive:true});
     addEventListener('resize', function(){ if(focused){ var s = focused; focusOff(); focusOn(s); } });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && current){ off(current); armed = null; } });
   })();
