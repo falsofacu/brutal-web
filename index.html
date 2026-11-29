@@ -52,6 +52,8 @@ a{color:inherit}
 
 /* Browser surfaces carry the world too: selection, focus, scrollbar, caret. */
 ::selection{background:var(--green);color:var(--paper)}
+/* On green grounds the green highlight disappears: invert to ink there. */
+.intro ::selection,.caps ::selection,footer ::selection,.rail ::selection,.btn::selection,.btn ::selection,mark::selection{background:var(--ink);color:var(--paper)}
 :focus-visible{outline:2px solid var(--paper);outline-offset:3px;border-radius:2px}
 html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -79,6 +81,11 @@ input,textarea{caret-color:var(--paper)}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;color:var(--mute);transition:color .2s var(--ease);font-size:15px}
 .nav ul a:hover{color:var(--paper)}
+/* Scroll-spy: the link of the section on screen turns white with a short green underline. */
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--green-hi);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav ul a.is-active{color:var(--paper)}
+.nav ul a.is-active::after{transform:scaleX(1)}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--paper);text-decoration:none;padding:10px 18px;border-radius:999px;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:1;transition:transform .25s var(--ease),background .25s}
 .btn:hover{transform:translateY(-1px)}
 @media (max-width:820px){.nav ul{display:none}}
@@ -92,7 +99,6 @@ input,textarea{caret-color:var(--paper)}
 .hero-foot .meta{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:14px}
 .hero-foot .meta span{display:flex;align-items:center;gap:8px}
 .dot{width:6px;height:6px;border-radius:50%;background:#5b8a6f;display:inline-block;flex:none}
-@media (min-width:900px){.hero-foot{grid-template-columns:1.3fr 1fr}.hero-foot .meta{justify-content:flex-end}}
 
 /* Concrete wall behind the whole hero. Darkened toward the left so the white claim keeps its contrast;
    lighter on the right so the stickers read as stuck to raw concrete. */
@@ -184,22 +190,16 @@ input,textarea{caret-color:var(--paper)}
 .tip-url:empty::after{content:""}
 @media (prefers-reduced-motion:reduce){.stk{animation:none;transition:opacity .2s,filter .2s}.tip{transition:opacity .15s}}
 
-/* Client marquee */
-.marquee{background:var(--green);overflow:hidden;padding-block:22px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;align-items:center;gap:64px;width:max-content;animation:slide 36s linear infinite}
-.track span{line-height:1}
-.track span{font-size:clamp(26px,3.2vw,42px);white-space:nowrap;color:var(--paper);opacity:.92}
-.track .s{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.01em;font-weight:400;opacity:.5}
-@keyframes slide{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.track{animation:none}}
-
-/* Intro statement */
-.intro{padding-block:clamp(76px,10vw,136px)}
+/* Intro statement — a full green band right under the concrete hero: it is the divider between the
+   claim and the work, so the page turns from wall to brand colour in one clean edge. */
+.intro{padding-block:clamp(64px,9vw,120px);background:var(--green);color:var(--paper);position:relative}
+.intro::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:rgba(10,10,11,.22)}
 .intro .grid{display:grid;gap:36px}
 .intro h2{margin:0;font-size:clamp(32px,4.4vw,60px);line-height:1.08;max-width:19ch}
-.intro h2 em{color:var(--mute);font-style:italic}
-.intro p{margin:0;color:var(--mute);max-width:56ch;font-size:17px;line-height:1.65}
-.intro p strong{color:var(--paper);font-weight:500}
+.intro h2 em{color:rgba(245,245,247,.78);font-style:italic}
+.intro p{margin:0;color:rgba(245,245,247,.9);max-width:56ch;font-size:17px;line-height:1.65}
+.intro p strong{color:var(--paper);font-weight:600}
+.intro + .work{border-top:0}
 @media (min-width:900px){.intro .grid{grid-template-columns:1.3fr 1fr;align-items:end}}
 
 /* Work — three clients, three different cuts of service. The proof of "a medida". */
@@ -215,9 +215,15 @@ input,textarea{caret-color:var(--paper)}
 .poster{position:relative;aspect-ratio:4/5;max-width:100%;background:var(--ink-2);border:1px solid var(--line);overflow:hidden;display:flex;transition:border-color .3s var(--ease)}
 .case:hover .poster{border-color:var(--line-strong)}
 .rail{flex:0 0 36px;background:var(--green);color:var(--paper);overflow:hidden;position:relative;z-index:2}
-.rail .v{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font-size:21px;letter-spacing:.01em;text-transform:none;animation:rise 20s linear infinite}
-@keyframes rise{from{transform:translateX(-50%) rotate(180deg) translateY(0)}to{transform:translateX(-50%) rotate(180deg) translateY(-50%)}}
-@media (prefers-reduced-motion:reduce){.rail .v{animation:none}}
+.rail .v{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font-size:21px;letter-spacing:.01em;text-transform:none}
+/* Seamless vertical ticker: JS fills two identical sequences, each at least as tall as the rail, and the
+   pair slides by exactly one sequence — so the loop point is invisible whatever the name or card height. */
+.rail .loop{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;will-change:transform;
+  animation:rail-run var(--dur,20s) linear infinite}
+.rail .seq{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:21px;letter-spacing:.01em;text-transform:none;line-height:1}
+.rail .it::after{content:"·";margin-block:0;margin-inline:.45em;opacity:.7}
+@keyframes rail-run{from{transform:translateY(calc(-1 * var(--seq,50%)))}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.rail .loop{animation:none}}
 .face{flex:1;min-width:0;position:relative;overflow:hidden}
 .face .fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;transition:transform .7s var(--ease)}
 .face .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .7s var(--ease)}
@@ -285,24 +291,46 @@ input,textarea{caret-color:var(--paper)}
 /* Services — the heading itself carries the weight; no eyebrow riding above it. */
 .caps{background:var(--green);color:var(--paper)}
 .caps .wrap{padding-block:clamp(76px,9vw,132px)}
-.caps h2{margin:0 0 20px;font-size:clamp(34px,4.2vw,56px);max-width:16ch;line-height:1.12}
-.caps .grid{display:grid;gap:40px}
-@media (min-width:960px){.caps .grid{grid-template-columns:1.25fr 1fr;align-items:center}}
-.words{display:flex;flex-direction:column;align-items:flex-start;list-style:none;margin:0;padding:0}
-/* Rectangular dash bullet on each service */
-.words li{display:flex;align-items:center;gap:.28em;font-size:clamp(46px,7vw,106px)}
-.words li::before{content:"";flex:0 0 auto;width:.32em;height:.09em;background:currentColor;color:rgba(245,245,247,.7);transform:translateY(-.04em);transition:color .3s var(--ease)}
-.words li:has(button[aria-selected="true"])::before,.words li:hover::before{color:var(--paper)}
-.words button{all:unset;cursor:pointer;font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:1.04;font-size:clamp(46px,7vw,106px);color:rgba(245,245,247,.7);transition:color .3s var(--ease)}
-.words button:hover{color:var(--paper)}
-.words button[aria-selected="true"]{color:var(--paper)}
-.words button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
-.panel{max-width:46ch}
-.panel .k{font-family:var(--serif);font-style:italic;font-size:clamp(28px,2.8vw,38px);line-height:1.1;margin:0 0 14px}
-.panel p{margin:0;color:rgba(245,245,247,.92);font-size:16px;line-height:1.6}
-.panel ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.panel li{display:flex;gap:10px;align-items:baseline;border-top:1px solid rgba(245,245,247,.18);padding-top:8px;font-size:15px}
-.panel li::before{content:"";width:12px;height:3px;background:var(--paper);flex:0 0 12px;transform:translateY(-4px)}
+.caps h2{margin:0 0 clamp(28px,4vw,48px);font-size:clamp(24px,2.5vw,34px);max-width:26ch;line-height:1.15}
+.caps .grid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media (min-width:960px){.caps .grid{grid-template-columns:1.15fr 1fr}}
+
+/* Service drum — the seven verbs sit on an endless roller seen in perspective. The verb at the front,
+   between the two rules, is the one described on the card. Drag, click or use the arrow keys to turn it. */
+.drum{--fs:clamp(44px,6.4vw,96px);--row:calc(var(--fs) * 1.08);position:relative;height:calc(var(--row) * 5);
+  perspective:640px;perspective-origin:30% 50%;overflow:hidden;cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.drum.dragging{cursor:grabbing}
+.drum ul{list-style:none;margin:0;padding:0;position:absolute;inset:0;transform-style:preserve-3d}
+.drum li{position:absolute;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row) / -2);display:flex;align-items:center;
+  backface-visibility:hidden;will-change:transform,opacity}
+.drum button{all:unset;cursor:inherit;display:block;padding-left:calc(var(--fs) * .42);font-family:var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;
+  font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:1;font-size:var(--fs);color:rgba(245,245,247,.55);transition:color .25s var(--ease)}
+.drum button[aria-selected="true"]{color:var(--paper)}
+.drum button:focus-visible{outline:2px solid var(--paper);outline-offset:6px}
+/* The window on the roller: two rules frame the front row, a dash marks it. */
+.drum::before,.drum::after{content:"";position:absolute;left:0;right:0;height:2px;background:rgba(245,245,247,.38);z-index:2;pointer-events:none}
+.drum::before{top:calc(50% - var(--row) / 2)}
+.drum::after{top:calc(50% + var(--row) / 2 - 2px)}
+.drum .mark{position:absolute;left:0;top:50%;width:calc(var(--fs) * .3);height:calc(var(--fs) * .09);background:var(--paper);transform:translateY(-50%);z-index:2;pointer-events:none}
+.drum-hint{margin:14px 0 0;font-size:13px;color:rgba(245,245,247,.78);display:flex;align-items:center;gap:8px}
+
+/* The card — a sheet of white paper with square corners; its height follows the service it describes. */
+.card{position:relative;background:#F7F6F2;color:var(--ink);border-radius:0;max-width:520px;width:100%;justify-self:center;
+  box-shadow:0 1px 0 rgba(0,0,0,.08),0 22px 48px -18px rgba(0,0,0,.45);
+  transition:height .45s var(--ease);overflow:hidden}
+.card-in{padding:clamp(26px,3vw,40px)}
+.card-in.swap{animation:card-swap .4s var(--ease) both}
+@keyframes card-swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card .num{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b70;font-variant-numeric:tabular-nums;padding-bottom:14px;margin-bottom:20px;border-bottom:2px solid var(--ink)}
+.card .num b{color:var(--green);font-weight:600}
+.card .k{font-family:var(--serif);font-style:italic;font-size:clamp(30px,2.9vw,40px);line-height:1.05;margin:0 0 14px;color:var(--ink)}
+.card p.d{margin:0;color:#38383d;font-size:16px;line-height:1.6}
+.card ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.card li{display:flex;gap:12px;align-items:baseline;border-top:1px solid rgba(10,10,11,.12);padding-block:10px;font-size:15px;color:var(--ink)}
+.card li::before{content:"";width:12px;height:3px;background:var(--green);flex:0 0 12px;transform:translateY(-4px)}
+.caps .card ::selection{background:var(--green);color:var(--paper)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card-in.swap{animation:none}}
 .caps .note{margin-top:44px;display:grid;gap:16px;border-top:1px solid rgba(245,245,247,.2);padding-top:26px}
 @media (min-width:900px){.caps .note{grid-template-columns:1fr 1fr;align-items:baseline}}
 .caps .note .serif{font-size:clamp(24px,2.4vw,32px);line-height:1.1;margin:0;font-style:italic}
@@ -368,8 +396,8 @@ footer .wrap{padding-block:56px 32px}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .track,.rail .v{animation:none}
-  .face .fallback,.face .media,.frame .media,.words button,.btn,.case .go .icon,.reel .meta .icon{transition:none}
+  .rail .loop{animation:none}
+  .face .fallback,.face .media,.frame .media,.drum button,.btn,.case .go .icon,.reel .meta .icon{transition:none}
 }
 
 /* Loader — the isotipo's two bars fill with green, one after the other, while fonts and images arrive.
@@ -493,22 +521,9 @@ footer .wrap{padding-block:56px 32px}
 
       <div class="hero-foot">
         <p class="serif">Nos ocupamos de tus redes para que puedas concentrarte en tus clientes.</p>
-        <div class="meta">
-          <span><i class="dot"></i>Montevideo, Uruguay</span>
-          <span>Instagram · TikTok · Diseño</span>
-        </div>
       </div>
     </div>
   </section>
-
-  <div class="marquee" id="clientes" aria-label="Clientes: Yipio, Matu Venao y Delipop">
-    <div class="track" aria-hidden="true">
-      <span class="cond">Yipio</span><span class="s">trabajamos con</span><span class="cond">Matu Venao</span><span class="s">trabajamos con</span><span class="cond">Delipop</span><span class="s">trabajamos con</span>
-      <span class="cond">Yipio</span><span class="s">trabajamos con</span><span class="cond">Matu Venao</span><span class="s">trabajamos con</span><span class="cond">Delipop</span><span class="s">trabajamos con</span>
-      <span class="cond">Yipio</span><span class="s">trabajamos con</span><span class="cond">Matu Venao</span><span class="s">trabajamos con</span><span class="cond">Delipop</span><span class="s">trabajamos con</span>
-      <span class="cond">Yipio</span><span class="s">trabajamos con</span><span class="cond">Matu Venao</span><span class="s">trabajamos con</span><span class="cond">Delipop</span><span class="s">trabajamos con</span>
-    </div>
-  </div>
 
   <section class="intro">
     <div class="wrap grid">
@@ -667,19 +682,28 @@ footer .wrap{padding-block:56px 32px}
     <div class="wrap">
       <h2 class="serif">Siete servicios. Elegís los que tu marca necesita, no los que vendemos nosotros.</h2>
       <div class="grid">
-        <ul class="words" role="tablist" aria-label="Servicios">
-          <li><button role="tab" id="t-ideamos" aria-selected="true" aria-controls="cap-panel" data-k="ideamos">Ideamos</button></li>
-          <li><button role="tab" id="t-grabamos" aria-selected="false" aria-controls="cap-panel" data-k="grabamos">Grabamos</button></li>
-          <li><button role="tab" id="t-editamos" aria-selected="false" aria-controls="cap-panel" data-k="editamos">Editamos</button></li>
-          <li><button role="tab" id="t-disenamos" aria-selected="false" aria-controls="cap-panel" data-k="disenamos">Diseñamos</button></li>
-          <li><button role="tab" id="t-publicamos" aria-selected="false" aria-controls="cap-panel" data-k="publicamos">Publicamos</button></li>
-          <li><button role="tab" id="t-respondemos" aria-selected="false" aria-controls="cap-panel" data-k="respondemos">Respondemos</button></li>
-          <li><button role="tab" id="t-medimos" aria-selected="false" aria-controls="cap-panel" data-k="medimos">Medimos</button></li>
-        </ul>
-        <div class="panel" id="cap-panel" role="tabpanel" aria-live="polite">
-          <p class="k">Estrategia y guiones</p>
-          <p class="d">Definimos qué tiene que decir tu marca, a quién y en qué formato. Te llevás ideas, ganchos y guiones listos para grabar.</p>
-          <ul class="l"><li>Análisis de tu cuenta y tu competencia</li><li>Pilares de contenido</li><li>Guiones para reels y stories</li></ul>
+        <div>
+          <div class="drum">
+            <ul role="tablist" aria-label="Servicios" aria-orientation="vertical">
+              <li><button role="tab" id="t-ideamos" aria-selected="true" aria-controls="cap-panel" data-k="ideamos">Ideamos</button></li>
+              <li><button role="tab" id="t-grabamos" aria-selected="false" aria-controls="cap-panel" data-k="grabamos" tabindex="-1">Grabamos</button></li>
+              <li><button role="tab" id="t-editamos" aria-selected="false" aria-controls="cap-panel" data-k="editamos" tabindex="-1">Editamos</button></li>
+              <li><button role="tab" id="t-disenamos" aria-selected="false" aria-controls="cap-panel" data-k="disenamos" tabindex="-1">Diseñamos</button></li>
+              <li><button role="tab" id="t-publicamos" aria-selected="false" aria-controls="cap-panel" data-k="publicamos" tabindex="-1">Publicamos</button></li>
+              <li><button role="tab" id="t-respondemos" aria-selected="false" aria-controls="cap-panel" data-k="respondemos" tabindex="-1">Respondemos</button></li>
+              <li><button role="tab" id="t-medimos" aria-selected="false" aria-controls="cap-panel" data-k="medimos" tabindex="-1">Medimos</button></li>
+            </ul>
+            <span class="mark" aria-hidden="true"></span>
+          </div>
+          <p class="drum-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>Arrastrá el rodillo o tocá un servicio</p>
+        </div>
+        <div class="card" id="cap-panel" role="tabpanel" aria-live="polite">
+          <div class="card-in">
+            <div class="num"><span>Servicio <b class="n">01</b> / 07</span><span class="v">Ideamos</span></div>
+            <p class="k">Estrategia y guiones</p>
+            <p class="d">Definimos qué tiene que decir tu marca, a quién y en qué formato. Te llevás ideas, ganchos y guiones listos para grabar.</p>
+            <ul class="l"><li>Análisis de tu cuenta y tu competencia</li><li>Pilares de contenido</li><li>Guiones para reels y stories</li></ul>
+          </div>
         </div>
       </div>
       <div class="note">
@@ -764,6 +788,44 @@ footer .wrap{padding-block:56px 32px}
     vids.forEach(function(v){ io.observe(v); });
   }
 
+  /* Work-card rails: rebuild the static name string into two identical sequences, each tall enough to
+     cover the rail, and slide by exactly one sequence so the loop never jumps. Re-measured on resize. */
+  Array.prototype.forEach.call(document.querySelectorAll('.rail'), function(rail){
+    var v = rail.querySelector('.v'); if(!v) return;
+    var name = v.textContent.split('·')[0].trim();
+    var loop = document.createElement('div'); loop.className = 'loop';
+    function build(){
+      loop.innerHTML = '';
+      var probe = document.createElement('span'); probe.className = 'seq cond';
+      probe.innerHTML = '<span class="it">' + name + '</span>';
+      loop.appendChild(probe);
+      var unit = probe.getBoundingClientRect().height || 80;
+      var n = Math.max(2, Math.ceil(rail.clientHeight / unit) + 1);
+      var html = new Array(n + 1).join('<span class="it">' + name + '</span>');
+      loop.innerHTML = '<span class="seq cond">' + html + '</span><span class="seq cond">' + html + '</span>';
+      var seqH = loop.firstChild.getBoundingClientRect().height;
+      loop.style.setProperty('--seq', seqH + 'px');
+      loop.style.setProperty('--dur', (seqH / 28).toFixed(2) + 's');  /* ~28px per second, same pace on every card */
+    }
+    v.remove(); rail.appendChild(loop); build();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    if('ResizeObserver' in window){ var lastH = rail.clientHeight; new ResizeObserver(function(){ if(Math.abs(rail.clientHeight - lastH) > 2){ lastH = rail.clientHeight; build(); } }).observe(rail); }
+  });
+
+  /* Nav scroll-spy: the section whose top has passed the upper third of the screen owns the highlight. */
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.nav ul a[href^="#"]'));
+  var spy = spyLinks.map(function(a){ return { a:a, el:document.querySelector(a.getAttribute('href')) }; }).filter(function(s){ return s.el; });
+  var spyTick = false;
+  function spyUpdate(){
+    spyTick = false;
+    var line = innerHeight * 0.35, cur = null;
+    spy.forEach(function(s){ var r = s.el.getBoundingClientRect(); if(r.top <= line && r.bottom > line) cur = s; });
+    spy.forEach(function(s){ var on = s === cur; s.a.classList.toggle('is-active', on); if(on) s.a.setAttribute('aria-current','true'); else s.a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function(){ if(!spyTick){ spyTick = true; requestAnimationFrame(spyUpdate); } }, {passive:true});
+  addEventListener('resize', spyUpdate);
+  spyUpdate();
+
   /* Services menu */
   var data = {
     ideamos:{k:"Estrategia y guiones",d:"Definimos qué tiene que decir tu marca, a quién y en qué formato. Te llevás ideas, ganchos y guiones listos para grabar.",l:["Análisis de tu cuenta y tu competencia","Pilares de contenido","Guiones para reels y stories"]},
@@ -774,31 +836,120 @@ footer .wrap{padding-block:56px 32px}
     respondemos:{k:"Community management",d:"Respondemos comentarios y mensajes con tu tono, y derivamos a tu WhatsApp las consultas que pueden ser una venta.",l:["Respuesta a comentarios y DMs","Moderación","Derivación de consultas a ventas"]},
     medimos:{k:"Reporte mensual",d:"Cerramos cada mes con números simples: alcance, interacciones, consultas y qué piezas funcionaron.",l:["Métricas de alcance y crecimiento","Consultas generadas","Recomendaciones para el mes siguiente"]}
   };
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.words button'));
-  var panel = document.getElementById('cap-panel');
-  function show(key){
-    var it = data[key]; if(!it) return;
-    tabs.forEach(function(b){ var on = b.dataset.k===key; b.setAttribute('aria-selected', on ? 'true':'false'); b.tabIndex = on ? 0 : -1; });
-    panel.setAttribute('aria-labelledby','t-'+key);
-    panel.querySelector('.k').textContent = it.k;
-    panel.querySelector('.d').textContent = it.d;
-    var ul = panel.querySelector('.l'); ul.innerHTML='';
-    it.l.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+  /* Own scope: later blocks in this script reuse names like pos, current, measure and tick. */
+  (function(){
+  var drum = document.querySelector('.drum'); if(!drum) return;
+  var items =Array.prototype.slice.call(drum.querySelectorAll('li'));
+  var tabs = items.map(function(li){ return li.querySelector('button'); });
+  var card = document.getElementById('cap-panel'), cardIn = card.querySelector('.card-in');
+  var N = tabs.length, STEP = 360 / 15;  /* 15° per face: a gentle curve, about five rows visible */
+  var pos = 0, target = 0, current = -1, rowH = 100, radius = 300;
+
+  function measure(){
+    rowH = items[0].getBoundingClientRect().height || 100;
+    radius = rowH / 2 / Math.tan(STEP * Math.PI / 360);
   }
-  var auto = null, i = 0;
-  function stop(){ if(auto){ clearInterval(auto); auto=null; } }
+  function wrapD(d){ d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; }
+  function render(){
+    items.forEach(function(li, idx){
+      var d = wrapD(idx - pos), a = Math.abs(d);
+      li.style.transform = 'translateZ(' + (-radius) + 'px) rotateX(' + (-d * STEP) + 'deg) translateZ(' + radius + 'px)';
+      li.style.opacity = a > 3 ? 0 : Math.max(0, 1 - a * 0.26).toFixed(3);
+      li.style.visibility = a > 3 ? 'hidden' : 'visible';
+    });
+    var idx = ((Math.round(pos) % N) + N) % N;
+    if(idx !== current) show(idx);
+  }
+  function show(idx){
+    current = idx;
+    var b = tabs[idx], it = data[b.dataset.k];
+    tabs.forEach(function(t, j){ var on = j === idx; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+    card.setAttribute('aria-labelledby', b.id);
+    /* Card grows or shrinks to the new content: pin the old height, swap, animate to the new one. */
+    var from = card.getBoundingClientRect().height;
+    cardIn.querySelector('.n').textContent = ('0' + (idx + 1)).slice(-2);
+    cardIn.querySelector('.v').textContent = b.textContent;
+    cardIn.querySelector('.k').textContent = it.k;
+    cardIn.querySelector('.d').textContent = it.d;
+    var ul = cardIn.querySelector('.l'); ul.innerHTML = '';
+    it.l.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    cardIn.classList.remove('swap'); void cardIn.offsetWidth; cardIn.classList.add('swap');
+    if(!reduce && from){
+      card.style.height = from + 'px';
+      var to = cardIn.getBoundingClientRect().height;
+      requestAnimationFrame(function(){ card.style.height = to + 'px'; });
+      clearTimeout(card._t); card._t = setTimeout(function(){ card.style.height = ''; }, 500);
+    }
+  }
+
+  /* Motion: pos eases toward target every frame; dragging writes pos directly. */
+  var raf = null, last = 0;
+  function tick(t){
+    var dt = Math.min(250, t - (last || t)); last = t;
+    if(!dragging){
+      var k = reduce ? 1 : 1 - Math.pow(0.0018, dt / 1000);  /* frame-rate independent ease-out */
+      pos += (target - pos) * k;
+      if(Math.abs(target - pos) < 0.0008){ pos = target; }
+    }
+    render();
+    if(dragging || pos !== target){ raf = requestAnimationFrame(tick); } else { raf = null; last = 0; }
+  }
+  function kick(){ if(!raf) raf = requestAnimationFrame(tick); }
+  function goTo(idx){ var base = Math.round(pos); target = base + Math.round(wrapD(idx - base)); kick(); }
+  /* Auto-turn until the visitor touches it; pauses while hovered or off screen. */
+  var auto = null, touched = false, hovering = false, onScreen = false;
+  function startAuto(){ if(reduce || touched || auto) return; auto = setInterval(function(){ if(!hovering && onScreen && !dragging){ target = Math.round(target) + 1; kick(); } }, 3200); }
+  function stopAuto(){ touched = true; if(auto){ clearInterval(auto); auto = null; } }
+  drum.addEventListener('mouseenter', function(){ hovering = true; });
+  drum.addEventListener('mouseleave', function(){ hovering = false; });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ onScreen = es[0].isIntersecting; }, {threshold:.3}).observe(drum); } else { onScreen = true; }
+
+  /* Drag to spin, with a flick carrying it on; a tap without movement selects the tapped verb. */
+  var dragging = false, startY = 0, startPos = 0, lastY = 0, lastT = 0, vel = 0, moved = false;
+  drum.addEventListener('pointerdown', function(e){
+    if(e.button !== 0) return;
+    dragging = true; moved = false; startY = lastY = e.clientY; startPos = pos; lastT = performance.now(); vel = 0;
+    try{ drum.setPointerCapture(e.pointerId); }catch(err){}
+    drum.classList.add('dragging'); stopAuto(); kick();
+  });
+  drum.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var now = performance.now(), dy = e.clientY - startY;
+    if(Math.abs(dy) > 4) moved = true;
+    pos = startPos - dy / rowH;
+    var dtm = Math.max(1, now - lastT); vel = 0.8 * vel + 0.2 * (-(e.clientY - lastY) / rowH) / dtm * 1000; lastY = e.clientY; lastT = now;
+  });
+  function endDrag(e){
+    if(!dragging) return;
+    dragging = false; drum.classList.remove('dragging');
+    if(moved){ target = Math.round(pos + Math.max(-4, Math.min(4, vel * 0.18))); }
+    else {
+      /* Hit-test by each row's projected box: rows tilted back sit behind the list's own plane. */
+      var li = null;
+      items.forEach(function(it){ if(it.style.visibility === 'hidden') return; var r = it.getBoundingClientRect(); if(e.clientY >= r.top && e.clientY <= r.bottom) li = it; });
+      if(li){ goTo(items.indexOf(li)); return; }
+      target = Math.round(pos);
+    }
+    kick();
+  }
+  drum.addEventListener('pointerup', endDrag);
+  drum.addEventListener('pointercancel', endDrag);
   tabs.forEach(function(b, idx){
-    b.addEventListener('click', function(){ stop(); i=idx; show(b.dataset.k); });
-    b.addEventListener('mouseenter', function(){ stop(); i=idx; show(b.dataset.k); });
+    b.addEventListener('click', function(e){ e.preventDefault(); });  /* selection is handled by pointerup / keys */
     b.addEventListener('keydown', function(e){
       var n = null;
-      if(e.key==='ArrowDown'||e.key==='ArrowRight') n=(idx+1)%tabs.length;
-      if(e.key==='ArrowUp'||e.key==='ArrowLeft') n=(idx-1+tabs.length)%tabs.length;
-      if(n!==null){ e.preventDefault(); stop(); i=n; show(tabs[n].dataset.k); tabs[n].focus(); }
+      if(e.key === 'ArrowDown' || e.key === 'ArrowRight') n = 1;
+      if(e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = -1;
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); stopAuto(); goTo(idx); return; }
+      if(n !== null){ e.preventDefault(); stopAuto(); target = Math.round(target) + n; kick(); tabs[((target % N) + N) % N].focus({preventScroll:true}); }
     });
   });
-  show('ideamos');
-  if(!reduce){ auto = setInterval(function(){ i=(i+1)%tabs.length; show(tabs[i].dataset.k); }, 3400); }
+
+  measure(); render();
+  addEventListener('resize', function(){ measure(); render(); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); render(); });
+  startAuto();
+  })();
 
   /* Sticker wall: tilt + gloss follow the pointer; tooltip shows client, project and photos. */
   (function(){
